@@ -194,7 +194,7 @@ export default function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={clsx("group relative block", item.href === "/contact" && "ml-auto")}
+                className="group relative block"
                 onClick={() => setMenuOpen(false)}
               >
                 <span className="relative inline-block text-white transition-transform duration-300 uppercase">
@@ -203,6 +203,8 @@ export default function Header() {
                 </span>
               </Link>
             ))}
+            {/* Saat yalnızca tarayıcıda bilinir; sunucuda boş kalır */}
+            <span className="ml-auto text-white/60 tabular-nums">{istanbulTime}</span>
           </nav>
 
           {/* Açılır menü yalnızca telefonda; masaüstünde bütün linkler barda */}
