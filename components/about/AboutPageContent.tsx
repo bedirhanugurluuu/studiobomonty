@@ -112,7 +112,7 @@ export default function AboutPageContent({ content, projects, tabs }: AboutPageC
       </h1>
       {heroImage && (
         <div className={styles.hero}>
-          <Image src={heroImage} alt="" fill priority quality={90} sizes="100vw" />
+          <Image src={heroImage} alt="" fill priority quality={85} sizes="100vw" />
         </div>
       )}
 
@@ -190,7 +190,7 @@ export default function AboutPageContent({ content, projects, tabs }: AboutPageC
                     src={imageOf(item.image)}
                     alt=""
                     fill
-                    quality={90}
+                    quality={85}
                     sizes="(max-width: 1023px) 100vw, 75vw"
                     style={{ objectPosition: item.position }}
                   />
@@ -263,7 +263,7 @@ export default function AboutPageContent({ content, projects, tabs }: AboutPageC
       )}
 
       <Link href="/contact" className={styles.cta}>
-        {ctaImage && <Image src={ctaImage} alt="" fill quality={90} sizes="100vw" />}
+        {ctaImage && <Image src={ctaImage} alt="" fill quality={85} sizes="100vw" />}
         <span className={styles.ctaText}>
           <strong>{ABOUT_CTA.title}</strong>
           <span>{ABOUT_CTA.button}</span>
@@ -278,7 +278,7 @@ function SideImage({ src, caption }: { src: string; caption?: string }) {
   return (
     <div className={styles.side}>
       <div>
-        <Image src={src} alt="" fill quality={90} sizes="50vw" />
+        <Image src={src} alt="" fill quality={85} sizes="50vw" />
       </div>
       {caption && <p>{caption}</p>}
     </div>

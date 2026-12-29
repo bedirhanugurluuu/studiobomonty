@@ -5,7 +5,7 @@ export default function Custom404() {
   return (
     <>
       <SEO title="Page not found - Studio Bomonty" description="The page you're looking for doesn't exist." />
-      <section className="page-row min-h-[80vh] content-end pt-50 pb-16 text-white">
+      <section className="page-row min-h-[64vh] content-end pt-40 md:min-h-[80vh] md:pt-50 pb-16 text-white">
         <p className="page-label mb-3.5 md:mb-0">404</p>
         <div>
           <h1 className="max-w-3xl text-3xl font-medium uppercase md:text-[min(72px,6.3vw)]" style={{ lineHeight: ".9" }}>

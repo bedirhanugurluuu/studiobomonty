@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useEffect, Suspense, useMemo, useCallback } from "react";
+import { Component, ReactNode, useRef, useState, useEffect, Suspense, useMemo, useCallback } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls, useTexture } from "@react-three/drei";
 import { Mesh, LinearFilter, Raycaster, Vector2 } from "three";
@@ -12,6 +12,23 @@ import GalleryLoader from '@/components/gallery/GalleryLoader';
 
 interface GalleryProps {
   items?: GalleryItem[];
+}
+
+// Küre içindeki kareler için küçültülmüş doku; büyütünce özgün fotoğraf açılır
+const sphereTexture = (src: string) => {
+  const width = window.innerWidth < 768 ? 828 : 1200;
+  return `/_next/image?url=${encodeURIComponent(src)}&w=${width}&q=85`;
+};
+
+// Küçültülmüş doku gelmezse özgün fotoğrafla devam et
+class TextureFallback extends Component<{ fallback: ReactNode; children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children;
+  }
 }
 
 // 3D Image Component - Billboard effect (always faces camera)
@@ -324,12 +341,23 @@ function Scene({
       
       {items.map((item, index) => (
         <Suspense key={item.id} fallback={<LoadingSphere position={positions[index]} />}>
-          <ImageSphere
-            position={positions[index]}
-            imageUrl={normalizeImageUrl(item.image)}
-            item={item}
-            onTextureLoaded={handleTextureLoaded}
-          />
+          <TextureFallback
+            fallback={
+              <ImageSphere
+                position={positions[index]}
+                imageUrl={normalizeImageUrl(item.image)}
+                item={item}
+                onTextureLoaded={handleTextureLoaded}
+              />
+            }
+          >
+            <ImageSphere
+              position={positions[index]}
+              imageUrl={sphereTexture(normalizeImageUrl(item.image))}
+              item={item}
+              onTextureLoaded={handleTextureLoaded}
+            />
+          </TextureFallback>
         </Suspense>
       ))}
       
@@ -473,7 +501,7 @@ export default function GalleryPage({ items: initialItems = [] }: GalleryProps) 
       <SEO
         title="Archive - Studio Bomonty"
         description="Explore our creative work in an immersive 3D gallery experience"
-        image="https://studiobomontyy.vercel.app/images/og-image.jpg"
+        image="https://studiobomontyy.vercel.app/images/share.jpg"
       />
       <div className="bg-black" style={{ minHeight: '150vh' }}>
         {isLoading && <GalleryLoader progress={progress} onDone={() => setIsLoading(false)} />}

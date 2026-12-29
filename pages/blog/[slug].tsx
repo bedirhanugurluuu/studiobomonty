@@ -115,7 +115,7 @@ export default function BlogDetailPage({ article, relatedArticles }: Props) {
       <SEO 
         title={`${article.title} - Studio Bomonty Journal`}
         description={article.title}
-        image={article.image_path ? normalizeImageUrl(article.image_path) : "https://studiobomontyy.vercel.app/images/blog-og.jpg"}
+        image={article.image_path ? normalizeImageUrl(article.image_path) : "https://studiobomontyy.vercel.app/images/share.jpg"}
         type="article"
         publishedTime={article.published_at}
         modifiedTime={article.updated_at}
@@ -182,7 +182,7 @@ export default function BlogDetailPage({ article, relatedArticles }: Props) {
                   <Image
                     src={normalizeImageUrl(article.image_path)}
                     alt={article.title}
-                    quality={90}
+                    quality={85}
                     width={400}
                     height={400}
                     className="object-cover transition-all duration-700 will-change-transform"

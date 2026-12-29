@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useMemo, useState } from "react";
 import { ContactContent, normalizeImageUrl } from "@/lib/api";
-import { formatPhone } from "@/lib/format";
+import { formatAddress, formatPhone } from "@/lib/format";
 import Image from "next/image";
 
 interface ContactPageProps {
@@ -128,7 +128,7 @@ export default function ContactPage({ content }: ContactPageProps) {
             src={normalizeImageUrl(content.image_path)}
             alt="Contact"
             fill
-            quality={95}
+            quality={85}
             sizes="100vw"
             className="object-cover"
             priority
@@ -240,9 +240,9 @@ export default function ContactPage({ content }: ContactPageProps) {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="bg-[#ffffff0d] w-[120px] font-medium text-white text-sm py-2 rounded-xl hover:bg-[#ffffff1a] transition-colors font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                className="cursor-pointer border-b border-white/50 pb-0.5 text-lg font-medium transition-colors hover:border-white disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {isSubmitting ? 'Sending...' : 'Submit'}
+                {isSubmitting ? 'Sending...' : 'Send Message'}
               </button>
             </form>
           </div>
@@ -260,10 +260,10 @@ export default function ContactPage({ content }: ContactPageProps) {
                     rel="noopener noreferrer"
                     className="text-xl md:text-3xl font-medium max-w-md hover:opacity-70 transition-opacity block"
                   >
-                    {content.address}
+                    {formatAddress(content.address)}
                   </a>
                 ) : (
-                  <p className="text-xl md:text-3xl font-medium max-w-md">{content.address}</p>
+                  <p className="text-xl md:text-3xl font-medium max-w-md">{formatAddress(content.address)}</p>
                 )}
               </div>
             )}

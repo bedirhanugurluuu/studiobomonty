@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { fetchContactContent, fetchFooter } from "@/lib/api";
-import { formatPhone } from "@/lib/format";
+import { formatAddress, formatPhone } from "@/lib/format";
 import { logotype, monogram } from "@/lib/brand-marks";
 import styles from "./Footer.module.css";
 
@@ -17,7 +17,7 @@ const defaults = {
     { name: "Archive", link: "/gallery" },
     { name: "Contact", link: "/contact" },
   ],
-  address: "Firuzağa, Çukurcuma Street Beyoğlu, 34425, Istanbul/Türkiye",
+  address: formatAddress("Firuzağa, Çukurcuma Street Beyoğlu, 34425, Istanbul/Türkiye"),
   addressLink: "",
   email: "arzu@bomonty.com",
   phone: "+90(532)2461571",
@@ -35,7 +35,7 @@ async function load(): Promise<Info> {
   const instagram = footer?.social_items?.find((item) => item.name.toLowerCase() === "instagram")?.link;
   return {
     ...defaults,
-    address: contact?.address || defaults.address,
+    address: formatAddress(contact?.address || defaults.address),
     addressLink: contact?.address_link || defaults.addressLink,
     email: contact?.email || defaults.email,
     phone: contact?.phone || defaults.phone,

@@ -1,9 +1,9 @@
 import { NextApiRequest, NextApiResponse } from 'next';
-import { fetchProjects, fetchNews } from '@/lib/api';
+import { fetchProjects } from '@/lib/api';
 
 const SITE_URL = 'https://studiobomontyy.vercel.app';
 
-function generateSiteMap(pages: string[], projects: any[], news: any[]) {
+function generateSiteMap(pages: string[], projects: any[]) {
   return `<?xml version="1.0" encoding="UTF-8"?>
    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
      <!-- Static pages -->
@@ -34,19 +34,6 @@ function generateSiteMap(pages: string[], projects: any[], news: any[]) {
        })
        .join('')}
      
-     <!-- News pages -->
-     ${news
-       .map((article) => {
-         return `
-       <url>
-           <loc>${`${SITE_URL}/blog/${article.slug}`}</loc>
-           <lastmod>${article.updated_at}</lastmod>
-           <changefreq>weekly</changefreq>
-           <priority>0.6</priority>
-       </url>
-     `;
-       })
-       .join('')}
    </urlset>
  `;
 }
@@ -54,22 +41,19 @@ function generateSiteMap(pages: string[], projects: any[], news: any[]) {
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   try {
     // Fetch dynamic data
-    const [projects, news] = await Promise.all([
-      fetchProjects(),
-      fetchNews()
-    ]);
+    const projects = await fetchProjects();
 
     // Static pages
     const pages = [
       '',
       '/about',
       '/projects',
-      '/blog',
+      '/gallery',
       '/contact'
     ];
 
     // Generate the XML sitemap
-    const sitemap = generateSiteMap(pages, projects, news);
+    const sitemap = generateSiteMap(pages, projects);
 
     res.setHeader('Content-Type', 'text/xml');
     res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate');
@@ -79,8 +63,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     console.error('Sitemap generation error:', error);
     
     // Fallback sitemap with static pages only
-    const pages = ['', '/about', '/projects', '/blog', '/contact'];
-    const sitemap = generateSiteMap(pages, [], []);
+    const pages = ['', '/about', '/projects', '/gallery', '/contact'];
+    const sitemap = generateSiteMap(pages, []);
     
     res.setHeader('Content-Type', 'text/xml');
     res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate');

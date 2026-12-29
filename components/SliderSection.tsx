@@ -41,7 +41,7 @@ export default function SliderSection({ sliderItems }: SliderSectionProps) {
             src={normalizeImageUrl(currentItem.image_path || '')}
             alt={currentItem.title}
             fill
-            quality={95}
+            quality={85}
             className="object-cover"
             sizes="100vw"
             priority

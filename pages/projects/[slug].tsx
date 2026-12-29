@@ -5,6 +5,7 @@ import Link from "next/link";
 import { GetStaticProps, GetStaticPaths } from "next";
 import { fetchProjectBySlugSSR, fetchProjectsSSR, fetchProjectGallery, fetchProjectTeamMembers, normalizeImageUrl, Project, ProjectTeamMember, ProjectGalleryItem } from "@/lib/api";
 import SEO from "@/components/SEO";
+import Photo, { BannerPhoto } from "@/components/Photo";
 import FeaturedProjects from "@/components/FeaturedProjects";
 
 interface ProjectDetailProps {
@@ -139,7 +140,7 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
   }, [galleryItems]);
 
   const galleryBlocks = useMemo(() => {
-    const blocks: Array<{ node: React.ReactNode; maxOrder: number }> = [];
+    const blocks: Array<{ node: React.ReactNode; maxOrder: number; solo?: string }> = [];
 
     if (hasTaggedLayout) {
       taggedLayoutBlocks.forEach((block) => {
@@ -147,7 +148,7 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
           const isVideo = block.image.toLowerCase().endsWith('.mp4') || block.image.toLowerCase().endsWith('.webm');
           blocks.push({
             maxOrder: block.order,
-            node: <div key={`tagged-horizontal-${block.order}`} className="w-full relative aspect-[16/9]">
+            node: <div key={`tagged-horizontal-${block.order}`} className="w-full relative aspect-[16/9] rounded-[10px] bg-white/5">
               {isVideo ? (
                 <video
                   src={normalizeImageUrl(block.image)}
@@ -159,10 +160,10 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
                   className="w-full object-cover h-full rounded-[10px]"
                 />
               ) : (
-                <img
+                <Photo
                   src={normalizeImageUrl(block.image)}
-                  alt={`Gallery image order ${block.order}`}
-                  className="absolute inset-0 h-full w-full object-cover rounded-[10px]"
+                  alt={`${project.title}, project image`}
+                  className="rounded-[10px]"
                   sizes="100vw"
                 />
               )}
@@ -173,8 +174,9 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
 
         blocks.push({
           maxOrder: block.rightOrder,
+          solo: block.leftImage && block.rightImage ? undefined : block.leftImage || block.rightImage,
           node: <div key={`tagged-vertical-${block.leftOrder}-${block.rightOrder}`} className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className={block.leftImage ? "relative aspect-[3/4]" : "relative aspect-[3/4] hidden md:block"}>
+            <div className={block.leftImage ? "relative aspect-[3/4] rounded-[10px] bg-white/5" : "relative aspect-[3/4] hidden md:block"}>
               {block.leftImage ? (
                 block.leftImage.toLowerCase().endsWith('.mp4') || block.leftImage.toLowerCase().endsWith('.webm') ? (
                   <video
@@ -186,10 +188,10 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
                     className="w-full object-cover h-full rounded-[10px]"
                   />
                 ) : (
-                  <img  
+                  <Photo
                     src={normalizeImageUrl(block.leftImage)}
-                    alt={`Gallery image order ${block.leftOrder}`}
-                    className="absolute inset-0 h-full w-full object-cover rounded-[10px]"
+                    alt={`${project.title}, project image`}
+                    className="rounded-[10px]"
                     sizes="(max-width: 768px) 100vw, 50vw"
                   />
                 )
@@ -197,7 +199,7 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
                 <div className="w-full h-full rounded-[10px] bg-transparent" />
               )}
             </div>
-            <div className={block.rightImage ? "relative aspect-[3/4]" : "relative aspect-[3/4] hidden md:block"}>
+            <div className={block.rightImage ? "relative aspect-[3/4] rounded-[10px] bg-white/5" : "relative aspect-[3/4] hidden md:block"}>
               {block.rightImage ? (
                 block.rightImage.toLowerCase().endsWith('.mp4') || block.rightImage.toLowerCase().endsWith('.webm') ? (
                   <video
@@ -209,10 +211,10 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
                     className="w-full object-cover h-full rounded-[10px]"
                   />
                 ) : (
-                  <img
+                  <Photo
                     src={normalizeImageUrl(block.rightImage)}
-                    alt={`Gallery image order ${block.rightOrder}`}
-                    className="absolute inset-0 h-full w-full object-cover rounded-[10px]"
+                    alt={`${project.title}, project image`}
+                    className="rounded-[10px]"
                     sizes="(max-width: 768px) 100vw, 50vw"
                   />
                 )
@@ -229,7 +231,7 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
     if (horizontalImage) {
       blocks.push({
         maxOrder: 0,
-        node: <div key="legacy-horizontal-0" className="w-full relative aspect-[16/9]">
+        node: <div key="legacy-horizontal-0" className="w-full relative aspect-[16/9] rounded-[10px] bg-white/5">
           {horizontalImage.toLowerCase().endsWith('.mp4') || horizontalImage.toLowerCase().endsWith('.webm') ? (
             <video
               src={normalizeImageUrl(horizontalImage)}
@@ -241,10 +243,10 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
               className="w-full object-cover h-full rounded-[10px]"
             />
           ) : (
-            <img
+            <Photo
               src={normalizeImageUrl(horizontalImage)}
-              alt="Gallery image order 0"
-              className="absolute inset-0 h-full w-full object-cover rounded-[10px]"
+              alt={`${project.title}, project image`}
+              className="rounded-[10px]"
               sizes="100vw"
             />
           )}
@@ -255,8 +257,9 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
     if (verticalLeftImage || verticalRightImage) {
       blocks.push({
         maxOrder: 3,
+        solo: verticalLeftImage && verticalRightImage ? undefined : verticalLeftImage || verticalRightImage,
         node: <div key="legacy-vertical-2-3" className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className={verticalLeftImage ? "relative aspect-[3/4]" : "relative aspect-[3/4] hidden md:block"}>
+          <div className={verticalLeftImage ? "relative aspect-[3/4] rounded-[10px] bg-white/5" : "relative aspect-[3/4] hidden md:block"}>
             {verticalLeftImage ? (
               verticalLeftImage.toLowerCase().endsWith('.mp4') || verticalLeftImage.toLowerCase().endsWith('.webm') ? (
                 <video
@@ -268,10 +271,10 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
                   className="w-full object-cover h-full rounded-[10px]"
                 />
               ) : (
-                <img
+                <Photo
                   src={normalizeImageUrl(verticalLeftImage)}
-                  alt="Gallery image order 2"
-                  className="absolute inset-0 h-full w-full object-cover rounded-[10px]"
+                  alt={`${project.title}, project image`}
+                  className="rounded-[10px]"
                   sizes="(max-width: 768px) 100vw, 50vw"
                 />
               )
@@ -279,7 +282,7 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
               <div className="w-full h-full rounded-[10px] bg-transparent" />
             )}
           </div>
-          <div className={verticalRightImage ? "relative aspect-[3/4]" : "relative aspect-[3/4] hidden md:block"}>
+          <div className={verticalRightImage ? "relative aspect-[3/4] rounded-[10px] bg-white/5" : "relative aspect-[3/4] hidden md:block"}>
             {verticalRightImage ? (
               verticalRightImage.toLowerCase().endsWith('.mp4') || verticalRightImage.toLowerCase().endsWith('.webm') ? (
                 <video
@@ -291,10 +294,10 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
                   className="w-full object-cover h-full rounded-[10px]"
                 />
               ) : (
-                <img
+                <Photo
                   src={normalizeImageUrl(verticalRightImage)}
-                  alt="Gallery image order 3"
-                  className="absolute inset-0 h-full w-full object-cover rounded-[10px]"
+                  alt={`${project.title}, project image`}
+                  className="rounded-[10px]"
                   sizes="(max-width: 768px) 100vw, 50vw"
                 />
               )
@@ -309,8 +312,9 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
     additionalVerticalRows.forEach((row) => {
       blocks.push({
         maxOrder: row.rightOrder,
+        solo: row.leftImage && row.rightImage ? undefined : row.leftImage || row.rightImage,
         node: <div key={`vertical-row-${row.leftOrder}`} className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className={row.leftImage ? "relative aspect-[3/4]" : "relative aspect-[3/4] hidden md:block"}>
+          <div className={row.leftImage ? "relative aspect-[3/4] rounded-[10px] bg-white/5" : "relative aspect-[3/4] hidden md:block"}>
             {row.leftImage ? (
               row.leftImage.toLowerCase().endsWith('.mp4') || row.leftImage.toLowerCase().endsWith('.webm') ? (
                 <video
@@ -322,10 +326,10 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
                   className="w-full object-cover h-full rounded-[10px]"
                 />
               ) : (
-                <img
+                <Photo
                   src={normalizeImageUrl(row.leftImage)}
-                  alt={`Gallery image order ${row.leftOrder}`}
-                  className="absolute inset-0 h-full w-full object-cover rounded-[10px]"
+                  alt={`${project.title}, project image`}
+                  className="rounded-[10px]"
                   sizes="(max-width: 768px) 100vw, 50vw"
                 />
               )
@@ -333,7 +337,7 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
               <div className="w-full h-full rounded-[10px] bg-transparent" />
             )}
           </div>
-          <div className={row.rightImage ? "relative aspect-[3/4]" : "relative aspect-[3/4] hidden md:block"}>
+          <div className={row.rightImage ? "relative aspect-[3/4] rounded-[10px] bg-white/5" : "relative aspect-[3/4] hidden md:block"}>
             {row.rightImage ? (
               row.rightImage.toLowerCase().endsWith('.mp4') || row.rightImage.toLowerCase().endsWith('.webm') ? (
                 <video
@@ -345,10 +349,10 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
                   className="w-full object-cover h-full rounded-[10px]"
                 />
               ) : (
-                <img
+                <Photo
                   src={normalizeImageUrl(row.rightImage)}
-                  alt={`Gallery image order ${row.rightOrder}`}
-                  className="absolute inset-0 h-full w-full object-cover rounded-[10px]"
+                  alt={`${project.title}, project image`}
+                  className="rounded-[10px]"
                   sizes="(max-width: 768px) 100vw, 50vw"
                 />
               )
@@ -373,6 +377,21 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
     if (galleryBlocks.length === 0) return 0;
     return 1;
   }, [galleryBlocks]);
+
+  const description = project.description
+    ? project.description.split(/\n{3,}/).map((paragraph, idx) => (
+        <p key={idx}>
+          {paragraph.split("\n").map((line, i) => (
+            <React.Fragment key={i}>
+              {line}
+              <br />
+            </React.Fragment>
+          ))}
+        </p>
+      ))
+    : null;
+  const opening = galleryBlocks[0]?.solo;
+  const soloOpening = description && opening && !/\.(mp4|webm)$/i.test(opening) ? opening : null;
 
   // Trigger animations on mount
   useEffect(() => {
@@ -414,7 +433,7 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
       <SEO 
         title={`${project.title} - Studio Bomonty`}
         description={project.subtitle}
-        image={project.banner_media ? normalizeImageUrl(project.banner_media) : "https://studiobomontyy.vercel.app/images/project-og.jpg"}
+        image={project.banner_media ? normalizeImageUrl(project.banner_media) : "https://studiobomontyy.vercel.app/images/share.jpg"}
         schema={schema}
       />
       <div className="w-full">
@@ -423,42 +442,19 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
         className={`relative w-full overflow-hidden lg:transition-[padding] lg:duration-500 lg:ease-out ${animateContent ? 'lg:p-[15px]' : ''}`}
       >
         <div className="relative w-full overflow-hidden md:rounded-[10px]" style={{ height: "calc(100vh - 30px)" }}>
-          {/* Desktop Banner */}
-          {project.banner_media && (
-            <img
-              src={normalizeImageUrl(project.banner_media)}
-              alt="Banner"
-              sizes="100vw"
-              fetchPriority="high"
-              className="absolute inset-0 h-full w-full object-cover hidden lg:block"
-            />
-          )}
-          
-          {/* Mobile Banner */}
-          {project.mobile_image_url && (
-            <img
-              src={normalizeImageUrl(project.mobile_image_url)}
-              alt="Banner"
-              sizes="100vw"
-              fetchPriority="high"
-              className="absolute inset-0 h-full w-full object-cover block lg:hidden"
-            />
-          )}
-          
-          {/* Fallback: If no mobile image, show desktop on mobile too */}
-          {!project.mobile_image_url && project.banner_media && (
-            <img
-              src={normalizeImageUrl(project.banner_media)}
-              alt="Banner"
-              sizes="100vw"
-              className="absolute inset-0 h-full w-full object-cover block lg:hidden"
+          {(project.banner_media || project.mobile_image_url) && (
+            <BannerPhoto
+              key={project.slug}
+              desktop={normalizeImageUrl(project.banner_media || project.mobile_image_url || "")}
+              mobile={normalizeImageUrl(project.mobile_image_url || project.banner_media || "")}
+              alt={project.title}
             />
           )}
 
           {/* Gradient Overlay */}
           <div
             style={{
-              background: "linear-gradient(rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.4) 100%)",
+              background: "linear-gradient(rgba(0, 0, 0, 0) 25%, rgba(0, 0, 0, 0.06) 42%, rgba(0, 0, 0, 0.2) 58%, rgba(0, 0, 0, 0.42) 76%, rgba(0, 0, 0, 0.65) 100%)",
               transform: "none",
               transformOrigin: "50% 50% 0px",
               flex: "none",
@@ -548,7 +544,7 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
                   <div className="font-semibold flex-1">
                     {project.client_name && (
                       <span>
-                        <span className="pr-1 opacity-25">Client: </span> {project.client_name}
+                        <span className="pr-1 opacity-70">Client: </span> {project.client_name}
                       </span>
                     )}
                   </div>
@@ -597,29 +593,32 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
       {/* Gallery and Description Section */}
       <section className="px-4 py-4 lg:py-0">
         <div className="flex flex-col gap-4">
-          {galleryBlocks.slice(0, descriptionInsertIndex).map((block) => block.node)}
-
-          {/* Description */}
-          {project.description && (
-            <div className="page-row -mx-4 pt-10 pb-15 md:py-20">
-              <h2 className="page-label mb-3 pr-4 md:mb-0">About the project</h2>
-              <div>
-                <div className="max-w-[860px] text-xl lg:text-3xl font-medium" style={{ lineHeight: "1.2" }}>
-                  {project.description
-                    .split(/\n{3,}/)
-                    .map((paragraph, idx) => (
-                      <p key={idx}>
-                        {paragraph.split("\n").map((line, i) => (
-                          <React.Fragment key={i}>
-                            {line}
-                            <br />
-                          </React.Fragment>
-                        ))}
-                      </p>
-                    ))}
-                </div>
+          {soloOpening ? (
+            // Açılışta tek dikey kare varsa metin boş kalan yarıya yerleşir
+            <div className="grid gap-4 lg:grid-cols-2">
+              <div className="relative aspect-[3/4] rounded-[10px] bg-white/5">
+                <Photo
+                  src={normalizeImageUrl(soloOpening)}
+                  alt={`${project.title}, project image`}
+                  className="rounded-[10px]"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+              </div>
+              <div className="flex flex-col justify-between gap-3 px-[calc(var(--g)-16px)] pt-6 pb-11 lg:py-3">
+                <h2 className="page-label">About the project</h2>
+                <div className="max-w-[860px] text-xl font-medium lg:text-[clamp(16px,1.6vw,28px)]" style={{ lineHeight: "1.2" }}>{description}</div>
               </div>
             </div>
+          ) : (
+            <>
+              {galleryBlocks.slice(0, descriptionInsertIndex).map((block) => block.node)}
+              {description && (
+                <div className="page-row -mx-4 pt-10 pb-15 md:py-20">
+                  <h2 className="page-label mb-3 pr-4 md:mb-0">About the project</h2>
+                  <div className="max-w-[860px] text-xl lg:text-3xl font-medium" style={{ lineHeight: "1.2" }}>{description}</div>
+                </div>
+              )}
+            </>
           )}
 
           {galleryBlocks.slice(descriptionInsertIndex).map((block) => block.node)}

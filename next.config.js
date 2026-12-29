@@ -21,12 +21,18 @@ const nextConfig = {
         pathname: '/storage/v1/object/public/**',
       },
     ],
-    // Global image quality - varsayılan 75'ten 90'a çıkarıldı
-    // Önemli görseller için component seviyesinde quality={95-100} kullanılabilir
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
-    formats: ['image/webp', 'image/avif'],
-    minimumCacheTTL: 60,
+    // Ekrana göre üretilen genişlikler. Az sayıda tutmak hem önbelleği hem
+    // Vercel'in aylık görsel hakkını korur.
+    deviceSizes: [640, 828, 1200, 1920, 2560],
+    imageSizes: [256, 384],
+    qualities: [75, 85],
+    formats: ['image/webp'],
+    // Yüklenen her dosyanın adı benzersiz, bu yüzden küçültülmüş hali uzun süre saklanabilir
+    minimumCacheTTL: 31536000,
+  },
+  // robots.txt'nin gösterdiği adres
+  async rewrites() {
+    return [{ source: '/sitemap.xml', destination: '/api/sitemap.xml' }];
   },
   webpack: (config, { buildId, dev, isServer, defaultLoaders, webpack }) => {
     // Completely exclude temp-admin-panel from build
