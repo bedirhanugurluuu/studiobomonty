@@ -119,7 +119,7 @@ function JournalBanner({ initialBanner = null, onAnimationNearComplete }: Journa
             priority
             width={1920}
             height={1080}
-            quality={95}
+            quality={85}
             sizes="100vw"
             style={{ height: "120%", width: "100%" }}
             className="object-cover"

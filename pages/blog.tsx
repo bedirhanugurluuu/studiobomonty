@@ -93,7 +93,7 @@ export default function BlogPage({ news, initialBanner = null }: Props) {
       <SEO 
         title="Journal - Studio Bomonty"
         description="Insights, thoughts, and stories from our creative journey. Explore our latest articles on design, branding, and digital experiences."
-        image="https://studiobomontyy.vercel.app/images/blog-og.jpg"
+        image="https://studiobomontyy.vercel.app/images/share.jpg"
         schema={schema}
       />
       {/* Banner Section */}

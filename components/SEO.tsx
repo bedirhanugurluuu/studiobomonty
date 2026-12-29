@@ -18,7 +18,7 @@ interface SEOProps {
 export default function SEO({
   title = "Studio Bomonty",
   description = "Studio Bomonty is a creative design studio specializing in brand strategy, visual design, and digital experiences. We create compelling stories that leave lasting impressions.",
-  image = "https://studiobomontyy.vercel.app/images/og-image.jpg",
+  image = "https://studiobomontyy.vercel.app/images/share.jpg",
   type = "website",
   publishedTime,
   modifiedTime,

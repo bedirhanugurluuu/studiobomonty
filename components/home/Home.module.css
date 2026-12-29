@@ -271,12 +271,16 @@
   .services {
     display: block;
   }
+  .intro {
+    padding: 76px var(--g) 28px;
+  }
   .introText {
-    margin-top: 20px;
+    margin-top: 16px;
+    margin-bottom: 28px;
     font-size: 24px;
   }
   .strip {
-    padding: 50px 0 100px;
+    padding: 44px 0 0;
   }
   .scroller {
     scroll-snap-type: x mandatory;
@@ -301,7 +305,8 @@
     display: none;
   }
   .services {
-    padding-bottom: 90px;
+    padding-top: 76px;
+    padding-bottom: 56px;
   }
   .panels {
     margin: 20px 0 28px;

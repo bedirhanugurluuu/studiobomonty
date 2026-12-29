@@ -108,4 +108,4 @@ export const ABOUT_CLIENTS_EXTRA: { name: string; sector: string; slug: string }
   { name: "The Marmara", sector: "Food", slug: "appetite" },
 ];
 
-export const ABOUT_CTA = { title: "Tell us what you are working on", button: "Contact", image: "the-stay" };
+export const ABOUT_CTA = { title: "Tell us what you are working on", button: "Get in Touch", image: "the-stay" };

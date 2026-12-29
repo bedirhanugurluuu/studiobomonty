@@ -87,14 +87,14 @@ export default function ProjectsPage({ projects: initialProjects, tabs: initialT
       <SEO
         title="Projects - Studio Bomonty"
         description="Explore our creative projects and design work. From brand strategy to visual design, discover how we create compelling stories that leave lasting impressions."
-        image="https://studiobomontyy.vercel.app/images/projects-og.jpg"
+        image="https://studiobomontyy.vercel.app/images/share.jpg"
         schema={schema}
       />
-      <div className="min-h-screen pt-50 pb-10">
+      <div className="min-h-screen pt-32 pb-10 md:pt-50">
       {/* Header */}
       <div className="mb-10">
         <div className="page-row">
-          <h1 className="mb-4 text-3xl font-medium uppercase leading-9 md:mb-0 xl:text-5xl xl:leading-9">
+          <h1 className="mb-6 text-3xl font-medium uppercase leading-9 md:mb-0 xl:text-5xl xl:leading-9">
             Projects
           </h1>
           
@@ -180,7 +180,7 @@ export default function ProjectsPage({ projects: initialProjects, tabs: initialT
                         alt={project.title}
                         width={600}
                         height={400}
-                        quality={90}
+                        quality={85}
                         sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         className="w-full object-cover h-full scale-105 group-hover:scale-100 transition-transform duration-500 rounded-[10px]"
                       />
@@ -236,7 +236,7 @@ export default function ProjectsPage({ projects: initialProjects, tabs: initialT
                 transition={{ duration: 0.4 }}
                 className="col-span-full text-center py-20"
               >
-                <p className="text-white/50 text-lg">Bu kategoride proje bulunmuyor.</p>
+                <p className="text-white/50 text-lg">No projects in this category yet.</p>
               </motion.div>
             )}
           </AnimatePresence>
