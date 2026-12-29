@@ -15,7 +15,7 @@ export default function Contact({ contactContent }: ContactPageProps) {
     "@type": "ContactPage",
     "name": "Contact - StudioBomonty",
     "description": "Get in touch with StudioBomonty. We're here to help bring your creative vision to life.",
-    "url": "https://studiobomonty.vercel.app/contact",
+    "url": "https://studiobomontyy.vercel.app/contact",
     "mainEntity": {
       "@type": "Organization",
       "name": "StudioBomonty",
@@ -35,7 +35,7 @@ export default function Contact({ contactContent }: ContactPageProps) {
       <SEO 
         title={`${contactContent.title} - StudioBomonty`}
         description="Get in touch with StudioBomonty. We're here to help bring your creative vision to life. Contact us for brand strategy, design, and development services."
-        image={contactContent.image_path ? `https://hyjzyillgvjuuuktfqum.supabase.co/storage/v1/object/public/uploads/${contactContent.image_path}` : "https://studiobomonty.vercel.app/images/contact-og.jpg"}
+        image={contactContent.image_path ? `https://hyjzyillgvjuuuktfqum.supabase.co/storage/v1/object/public/uploads/${contactContent.image_path}` : "https://studiobomontyy.vercel.app/images/contact-og.jpg"}
         schema={schema}
       />
       <ContactPage content={contactContent} />
@@ -54,12 +54,9 @@ export const getStaticProps: GetStaticProps = async () => {
           contactContent: {
             id: '',
             title: "Contact",
-            phone: "+45 123 456 789",
-            email: "hello@lucastudio.com",
-            social_items: [
-              { name: "Instagram", link: "https://instagram.com/lucastudio" },
-              { name: "LinkedIn", link: "https://linkedin.com/company/lucastudio" }
-            ],
+            phone: "",
+            email: "",
+            social_items: [{ name: "Instagram", link: "https://www.instagram.com/studiobomonty" }],
             image_path: null,
             created_at: new Date().toISOString(),
             updated_at: new Date().toISOString()
@@ -82,12 +79,9 @@ export const getStaticProps: GetStaticProps = async () => {
         contactContent: {
           id: '',
           title: "Contact",
-          phone: "+45 123 456 789",
-          email: "hello@lucastudio.com",
-          social_items: [
-            { name: "Instagram", link: "https://instagram.com/lucastudio" },
-            { name: "LinkedIn", link: "https://linkedin.com/company/lucastudio" }
-          ],
+          phone: "",
+          email: "",
+          social_items: [{ name: "Instagram", link: "https://www.instagram.com/studiobomonty" }],
           image_path: null,
           created_at: new Date().toISOString(),
           updated_at: new Date().toISOString()

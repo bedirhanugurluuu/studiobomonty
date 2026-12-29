@@ -473,7 +473,7 @@ export default function GalleryPage({ items: initialItems = [] }: GalleryProps) 
       <SEO
         title="Gallery Studio - StudioBomonty"
         description="Explore our creative work in an immersive 3D gallery experience"
-        image="https://studiobomonty.vercel.app/images/og-image.jpg"
+        image="https://studiobomontyy.vercel.app/images/og-image.jpg"
       />
       <div className="bg-black" style={{ minHeight: '150vh' }}>
         {isLoading && <GalleryLoader progress={progress} onDone={() => setIsLoading(false)} />}

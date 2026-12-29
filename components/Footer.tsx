@@ -5,12 +5,27 @@ import Link from "next/link";
 import Image from "next/image";
 import { fetchFooter } from "@/lib/api";
 import type { Footer } from "@/lib/api";
-import { useHeaderSettings } from "@/hooks/useHeaderSettings";
+
+const INSTAGRAM = "https://www.instagram.com/studiobomonty";
+
+// Paneldeki footer verisinin eksiklerini tamamlar: Archive, güncel yıl, boş sosyal linkler
+const withArchive = (items: Footer["sitemap_items"]) => {
+    if (items.some((item) => item.link === "/gallery")) return items;
+    const at = items.findIndex((item) => item.link === "/contact");
+    const list = [...items];
+    list.splice(at < 0 ? list.length : at, 0, { name: "Archive", link: "/gallery" });
+    return list;
+};
+const realSocials = (items: Footer["social_items"]) =>
+    items
+        .map((item) => (item.link === "#" && item.name === "Instagram" ? { ...item, link: INSTAGRAM } : item))
+        .filter((item) => item.link && item.link !== "#");
+const copyright = (text: string) =>
+    text.replace("All Right Reserved", "All Rights Reserved").replace(/©\s?\d{4}\.?/, `©${new Date().getFullYear()}`);
 
 export default function Footer() {
     const [footer, setFooter] = useState<Footer | null>(null);
     const [loading, setLoading] = useState(true);
-    const { settings: headerSettings } = useHeaderSettings();
 
     useEffect(() => {
         fetchFooter()
@@ -33,38 +48,24 @@ export default function Footer() {
     }
 
     return (
-        <footer className="bg-black text-white relative bottom-0 px-4 pt-25 pb-8" style={{ zIndex: '1' }}>
+        <footer className="bg-black text-white relative bottom-0 px-7 pt-25 pb-15 md:px-9" style={{ zIndex: '1' }}>
             <div className="mx-auto">
                 {/* Line */}
                 <div className="border-t border-white opacity-25" />
 
                 {/* Grid */}
-                <div className="grid grid-cols-1 gap-10 pt-10 pb-30 text-sm md:grid-cols-3">
+                <div className="grid grid-cols-1 gap-10 pt-10 text-sm md:gap-0 md:grid-cols-[27fr_24fr_49fr]">
                     {/* Logo */}
                     <div className="flex flex-col items-start gap-4">
                         <Link href="/" className="inline-flex items-center">
-                            {headerSettings?.logo_image_url_light || headerSettings?.logo_image_url ? (
-                                <div className="relative h-8 w-28 md:h-10 md:w-32">
-                                    <Image
-                                        src={headerSettings?.logo_image_url_light || headerSettings?.logo_image_url || ""}
-                                        alt={headerSettings?.logo_text || "Studio logo"}
-                                        fill
-                                        className="object-contain"
-                                        sizes="(max-width: 768px) 120px, 160px"
-                                    />
-                                </div>
-                            ) : (
-                                <span className="text-xs font-semibold uppercase tracking-[0.35em] text-white/70">
-                                    {headerSettings?.logo_text || "STUDIO"}
-                                </span>
-                            )}
+                            <Image src="/images/logo.png" alt="Studio Bomonty" width={156} height={24} className="-ml-[5px] h-auto w-[156px]" />
                         </Link>
                     </div>
 
                     {/* Sitemap */}
                     <div className="flex flex-col gap-4">
                         <ul className="space-y-2">
-                            {footer.sitemap_items.map((item, i) => (
+                            {withArchive(footer.sitemap_items).map((item, i) => (
                                 <li key={i} className="mb-0">
                                     <a
                                         href={item.link}
@@ -83,10 +84,12 @@ export default function Footer() {
                     {/* Socials */}
                     <div className="flex flex-col gap-4">
                         <ul className="space-y-2">
-                            {footer.social_items.map((item, i) => (
+                            {realSocials(footer.social_items).map((item, i) => (
                                 <li key={i} className="mb-0">
                                     <a
                                         href={item.link}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
                                         className="group relative uppercase inline-block text-white text-md font-medium"
                                     >
                                         <span className="relative inline-block">
@@ -101,8 +104,8 @@ export default function Footer() {
                 </div>
 
                 {/* Bottom Text */}
-                <div className="mt-8 text-center text-xs font-medium text-white opacity-40" style={{ letterSpacing: 0 }}>
-                    {footer.copyright_text}
+                <div className="mt-18 text-xs font-medium text-white/55 md:pl-[27%]" style={{ letterSpacing: 0 }}>
+                    {copyright(footer.copyright_text)}
                 </div>
             </div>
         </footer>

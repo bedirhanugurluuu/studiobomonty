@@ -161,9 +161,10 @@ export default function IntroBanner({ initialBanner = null }: IntroBannerProps) 
         )}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/20 to-black/10" />
 
-        <div className="absolute inset-0 flex flex-col items-center justify-end px-6 py-8 text-center text-white md:px-10">
+        <div className="absolute inset-x-[13px] bottom-6 text-white md:inset-x-[21px] md:bottom-8 md:grid md:grid-cols-[27fr_73fr]">
+          <p className="mb-3.5 text-base font-medium uppercase leading-[1.75] min-[1120px]:text-xl min-[1120px]:leading-[1.4] md:mb-0">Bomonty</p>
           {!!words.length && (
-            <h1 className="max-w-3xl text-3xl font-medium uppercase leading-tight md:text-7xl" style={{ lineHeight: ".9" }}>
+            <h1 className="max-w-3xl text-3xl font-medium uppercase leading-tight md:text-[min(72px,6.3vw)]" style={{ lineHeight: ".9" }}>
               {words.map((word, idx) => (
                 <span key={`${word}-${idx}`} className="inline-block" style={{ lineHeight: ".9" }}>
                   <span

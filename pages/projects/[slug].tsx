@@ -399,7 +399,7 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
     },
     "dateCreated": project.created_at,
     "dateModified": project.updated_at,
-    "url": `https://studiobomonty.vercel.app/projects/${project.slug}`,
+    "url": `https://studiobomontyy.vercel.app/projects/${project.slug}`,
     "mainEntity": {
       "@type": "Project",
       "name": project.title,
@@ -414,7 +414,7 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
       <SEO 
         title={`${project.title} - StudioBomonty`}
         description={project.subtitle}
-        image={project.banner_media ? normalizeImageUrl(project.banner_media) : "https://studiobomonty.vercel.app/images/project-og.jpg"}
+        image={project.banner_media ? normalizeImageUrl(project.banner_media) : "https://studiobomontyy.vercel.app/images/project-og.jpg"}
         schema={schema}
       />
       <div className="w-full">

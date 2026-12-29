@@ -1,27 +1,30 @@
 import IntroBanner from '@/components/IntroBanner'
-import FeaturedProjects from '@/components/FeaturedProjects';
-import AboutBanner from '@/components/AboutBanner';
-import FromTheJournal from '@/components/FromTheJournal';
+import HomeIntro from '@/components/home/HomeIntro';
+import SelectedProjects, { HomeProject } from '@/components/home/SelectedProjects';
+import HomeServices from '@/components/home/HomeServices';
+import ContactCard from '@/components/home/ContactCard';
+import styles from '@/components/home/Home.module.css';
+import { HOME_PROJECTS } from '@/lib/home-content';
 import SEO from '@/components/SEO';
 import { GetStaticProps } from 'next';
-import { fetchProjectsSSR, fetchIntroBannerSSR, Project, IntroBanner as IntroBannerType } from '@/lib/api';
+import { fetchProjectsSSR, fetchIntroBannerSSR, IntroBanner as IntroBannerType } from '@/lib/api';
 
 interface HomeProps {
-  featuredProjects: Project[];
+  projects: HomeProject[];
   introBanner: IntroBannerType | null;
 }
 
-export default function Home({ featuredProjects, introBanner }: HomeProps) {
+export default function Home({ projects, introBanner }: HomeProps) {
   // Schema for homepage
   const schema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "StudioBomonty - Creative Portfolio & Design Studio",
-    "url": "https://studiobomonty.vercel.app",
+    "url": "https://studiobomontyy.vercel.app",
     "description": "StudioBomonty is a creative design studio specializing in brand strategy, visual design, and digital experiences.",
     "potentialAction": {
       "@type": "SearchAction",
-      "target": "https://studiobomonty.vercel.app/projects?search={search_term_string}",
+      "target": "https://studiobomontyy.vercel.app/projects?search={search_term_string}",
       "query-input": "required name=search_term_string"
     },
     "publisher": {
@@ -29,7 +32,7 @@ export default function Home({ featuredProjects, introBanner }: HomeProps) {
       "name": "StudioBomonty",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://studiobomonty.vercel.app/images/logo.png"
+        "url": "https://studiobomontyy.vercel.app/images/logo.png"
       }
     }
   };
@@ -39,14 +42,15 @@ export default function Home({ featuredProjects, introBanner }: HomeProps) {
       <SEO 
         title="StudioBomonty - Creative Portfolio & Design Studio"
         description="StudioBomonty is a creative design studio specializing in brand strategy, visual design, and digital experiences. We create compelling stories that leave lasting impressions."
-        image="https://studiobomonty.vercel.app/images/og-image.jpg"
+        image="https://studiobomontyy.vercel.app/images/og-image.jpg"
         schema={schema}
       />
-      <div>
+      <div className={styles.root}>
         <IntroBanner initialBanner={introBanner} />
-        <FeaturedProjects initialProjects={featuredProjects} />
-        {/* <FromTheJournal /> */}
-        <AboutBanner />
+        <HomeIntro />
+        <SelectedProjects projects={projects} />
+        <HomeServices />
+        <ContactCard />
       </div>
     </>
   )
@@ -60,15 +64,15 @@ export const getStaticProps: GetStaticProps = async () => {
       fetchIntroBannerSSR()
     ]);
 
-    // Featured projeleri filtrele (yeni Supabase schema'sına göre)
-    const featuredProjects = allProjects
-      .filter((project: Project) => project.is_featured)
-      .sort((a, b) => (a.featured_order || 0) - (b.featured_order || 0))
-      .slice(0, 4);
+    // Sıra ve seçim lib/home-content.ts'te, ad ve alt başlık panelden
+    const projects = HOME_PROJECTS.flatMap((slug) => {
+      const project = allProjects.find((p) => p.slug === slug);
+      return project ? [{ slug, title: project.title, subtitle: project.subtitle || '' }] : [];
+    });
 
     return {
       props: {
-        featuredProjects,
+        projects,
         introBanner
       },
       revalidate: 60 // 1 dakikada bir yenile
@@ -77,7 +81,7 @@ export const getStaticProps: GetStaticProps = async () => {
     console.error('Static props error:', error);
     return {
       props: {
-        featuredProjects: [],
+        projects: [],
         introBanner: null
       },
       revalidate: 60
