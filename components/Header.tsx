@@ -283,11 +283,12 @@ export default function Header() {
             {headerSettings?.social_items && headerSettings.social_items.length > 0 && mounted ? (
               <div className="flex gap-2 text-white items-end">
                 {headerSettings.social_items
+                  .filter((social: any) => social.name?.toLowerCase() === "instagram")
                   .sort((a: any, b: any) => a.order - b.order)
                   .map((social: any, index: number) => (
                     <div key={social.id} className="overflow-hidden">
                       <a
-                        href={social.link}
+                        href="https://www.instagram.com/studiobomonty"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="block tracking-[0.3em] hover:opacity-100 transition-opacity uppercase"

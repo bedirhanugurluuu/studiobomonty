@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect, useMemo, useState } from "react";
 import { ContactContent, normalizeImageUrl } from "@/lib/api";
+import { formatPhone } from "@/lib/format";
 import Image from "next/image";
 
 interface ContactPageProps {
@@ -288,7 +289,7 @@ export default function ContactPage({ content }: ContactPageProps) {
                   href={`tel:${content.phone.replace(/\s+/g, '')}`}
                   className="text-xl md:text-3xl font-medium hover:opacity-70 transition-opacity"
                 >
-                  {content.phone}
+                  {formatPhone(content.phone)}
                 </a>
               </div>
             )}
@@ -301,7 +302,7 @@ export default function ContactPage({ content }: ContactPageProps) {
                   {content.social_items.map((item, index) => (
                     <a
                       key={index}
-                      href={item.link}
+                      href={item.link === "#" && item.name === "Instagram" ? "https://www.instagram.com/studiobomonty" : item.link}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="block text-xl md:text-3xl font-medium hover:opacity-70 transition-opacity"
