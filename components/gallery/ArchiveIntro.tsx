@@ -3,6 +3,7 @@ import styles from './ArchiveIntro.module.css';
 
 // Short intro over the 3D scene. It fades out as the scene opens up on scroll
 // and never catches clicks, so the photos behind it stay clickable.
+// Keep the text to two lines: each span below is one line at every screen size.
 export default function ArchiveIntro() {
   const [opacity, setOpacity] = useState(1);
 
