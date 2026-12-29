@@ -33,16 +33,17 @@ type Props = {
   tabs: ProjectTab[];
 };
 
+// Eski tek kategori alanı yalnızca yeni kategorisi olmayan projelerde geçerli
+const inTab = (project: Project, tabId: string) =>
+  project.project_tab_ids?.length ? project.project_tab_ids.includes(tabId) : project.project_tab_id === tabId;
+
 export default function ProjectsPage({ projects: initialProjects, tabs: initialTabs }: Props) {
   const [selectedTabId, setSelectedTabId] = useState<string | null>(null);
   const [tabs, setTabs] = useState<ProjectTab[]>(initialTabs);
   
   // Filter projects based on selected tab (çoklu kategori desteği)
   const filteredProjects = selectedTabId
-    ? initialProjects.filter(project => 
-        project.project_tab_ids?.includes(selectedTabId) || 
-        project.project_tab_id === selectedTabId // Eski sistem desteği
-      )
+    ? initialProjects.filter((project) => inTab(project, selectedTabId))
     : initialProjects;
   const normalizeMedia = (path: string) => {
     if (!path) return { type: "unknown", url: "" };
@@ -89,20 +90,20 @@ export default function ProjectsPage({ projects: initialProjects, tabs: initialT
         image="https://studiobomontyy.vercel.app/images/projects-og.jpg"
         schema={schema}
       />
-      <div className="min-h-screen px-4 pt-50 pb-10">
+      <div className="min-h-screen pt-50 pb-10">
       {/* Header */}
       <div className="mb-10">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <h1 className="text-3xl md:text-5xl font-medium uppercase">
+        <div className="page-row">
+          <h1 className="mb-4 text-3xl font-medium uppercase leading-9 md:mb-0 xl:text-5xl xl:leading-9">
             Projects
           </h1>
           
           {/* Tabs */}
           {tabs.length > 0 && (
-            <div className="flex flex-wrap gap-2 justify-start md:justify-end">
+            <div className="flex flex-wrap gap-1.5">
               <button
                 onClick={() => setSelectedTabId(null)}
-                className={`px-4 py-2 rounded-sm text-sm font-semibold transition-all ${
+                className={`px-3 py-2 rounded-sm text-sm font-semibold transition-all ${
                   selectedTabId === null
                     ? "bg-white text-black"
                     : "bg-transparent text-white border border-white/20 hover:bg-white/10"
@@ -111,16 +112,14 @@ export default function ProjectsPage({ projects: initialProjects, tabs: initialT
                 All
               </button>
               {tabs.map((tab) => {
-                const tabProjectsCount = initialProjects.filter(p => 
-                  p.project_tab_ids?.includes(tab.id) || p.project_tab_id === tab.id
-                ).length;
+                const tabProjectsCount = initialProjects.filter((p) => inTab(p, tab.id)).length;
                 if (tabProjectsCount === 0) return null;
                 
                 return (
                   <button
                     key={tab.id}
                     onClick={() => setSelectedTabId(tab.id)}
-                    className={`px-4 py-2 rounded-sm text-sm font-semibold transition-all ${
+                    className={`px-3 py-2 rounded-sm text-sm font-semibold transition-all ${
                       selectedTabId === tab.id
                         ? "bg-white text-black"
                         : "bg-transparent text-white border border-white/20 hover:bg-white/10"
@@ -136,7 +135,7 @@ export default function ProjectsPage({ projects: initialProjects, tabs: initialT
       </div>
 
       {/* GRID VIEW */}
-      <div className="grid lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-1 gap-5">
+      <div className="grid gap-5 px-(--g) sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {filteredProjects.length > 0 ? (
               filteredProjects.map((project, i) => {

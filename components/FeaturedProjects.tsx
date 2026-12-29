@@ -236,7 +236,7 @@ const FeaturedProjects = ({ initialProjects = [] }: FeaturedProjectsProps) => {
 				{/* Text Column - Mobile: Second, Desktop: First */}
 				<div 
 					ref={textContainerRef}
-					className="relative order-2 lg:order-1 pb-10 pt-80 md:py-90 z-0"
+					className="relative order-2 lg:order-1 pl-[calc(var(--g)-16px)] pb-10 pt-80 md:py-90 z-0"
 				>
 					<div className="flex flex-col space-y-[150px]">
 						{projects.map((project, index) => (

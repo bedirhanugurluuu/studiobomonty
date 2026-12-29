@@ -138,7 +138,7 @@ export default function Header() {
     >
         <div
           className={clsx(
-            "header-container relative mx-auto overflow-hidden rounded-[10px] px-4 md:px-3 ring-1 ring-black/5 transition-[max-height,background-color] duration-500 ease-out backdrop-blur"
+            "header-container relative mx-auto overflow-hidden rounded-[10px] px-3 ring-1 ring-black/5 transition-[max-height,background-color] duration-500 ease-out backdrop-blur"
           )}
           style={{
             maxHeight: `${menuOpen ? BASE_CONTAINER_HEIGHT + menuHeight : BASE_CONTAINER_HEIGHT}px`,
@@ -155,7 +155,7 @@ export default function Header() {
             onClick={() => setMenuOpen(false)}
           >
             {/* Logo'yu direkt images klasöründen çekiyoruz */}
-            <div className="relative h-6 w-41 md:-ml-1.5">
+            <div className="relative -ml-1.5 h-6 w-41">
               <Image
                 src="/images/logo.png"
                 alt="Logo"
@@ -210,7 +210,7 @@ export default function Header() {
           {/* Açılır menü yalnızca telefonda; masaüstünde bütün linkler barda */}
           <div className="relative flex items-center cursor-pointer md:hidden">
             <button
-              className="relative flex h-6 w-6 items-center justify-center cursor-pointer"
+              className="relative flex h-6 w-6 items-center justify-end cursor-pointer"
               onMouseEnter={openMenu}
               onFocus={openMenu}
               onBlur={() => scheduleClose()}

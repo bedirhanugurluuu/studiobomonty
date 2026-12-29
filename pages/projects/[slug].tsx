@@ -473,7 +473,7 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
           />
 
           {/* Content Container - Bottom aligned */}
-          <div className="absolute inset-0 flex flex-col items-end justify-end py-6 px-4 z-10">
+          <div className={`absolute inset-0 flex flex-col items-end justify-end py-6 px-(--g) lg:transition-[padding] lg:duration-500 lg:ease-out z-10 ${animateContent ? "lg:px-[21px]" : ""}`}>
             <div className="w-full max-w-full">
               {/* Title and Subtitle - Same h1 */}
               <h1 className="text-white text-3xl lg:text-5xl font-medium leading-tight mb-9" style={{ lineHeight: ".9" }}>
@@ -537,7 +537,7 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
               {/* Bottom Content - Client, View Live Site, Tabs */}
               <div className="flex">
                 <div
-                  className="text-white text-sm flex flex-col flex-1 md:flex-row md:items-center md:justify-between gap-4 md:gap-8"
+                  className="text-white text-sm flex flex-col flex-1 gap-4 md:grid md:grid-cols-[27fr_73fr] md:items-center md:gap-0"
                   style={{
                     letterSpacing: 0,
                     opacity: animateBottomContent ? 1 : 0,
@@ -553,9 +553,10 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
                     )}
                   </div>
 
-                   {/* Center: View Live Site */}
+                  <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                   {/* View Live Site: başlık çizgisinde */}
                    {project.external_link && (
-                     <div className="font-semibold flex-1">
+                     <div className="font-semibold">
                        <Link
                          href={project.external_link}
                          target="_blank"
@@ -569,7 +570,7 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
                    )}
 
                   {/* Right: Tabs */}
-                  <div className="font-semibold flex gap-1 flex-1 justify-start md:justify-end">
+                  <div className="font-semibold flex gap-1 md:ml-auto">
                     {project.tab1 && (
                       <div className="text-white px-3 py-2 rounded-sm" style={{ backgroundColor: "rgba(255, 255, 255, 0.1)" }}>
                         <span>
@@ -585,6 +586,7 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
                       </div>
                     )}
                   </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -599,11 +601,10 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
 
           {/* Description */}
           {project.description && (
-            <div className="flex gap-10 pb-15 pt-4">
-              <div className="hidden md:block flex-1"></div>
-              <div className="flex-1">
-                <h2 className="opacity-40 text-sm mb-2 uppercase font-medium">About the project</h2>
-                <div className="text-xl lg:text-3xl font-medium" style={{ lineHeight: "1.2" }}>
+            <div className="page-row -mx-4 pt-10 pb-15 md:py-20">
+              <h2 className="page-label mb-3 pr-4 md:mb-0">About the project</h2>
+              <div>
+                <div className="max-w-[860px] text-xl lg:text-3xl font-medium" style={{ lineHeight: "1.2" }}>
                   {project.description
                     .split(/\n{3,}/)
                     .map((paragraph, idx) => (
@@ -627,9 +628,8 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
 
       {/* Team Members Section */}
       {teamMembers && teamMembers.length > 0 && (
-        <section className="px-5 py-8 flex">
-          <div className="hidden md:block flex-1"></div>
-          <div className="flex-1">
+        <section className="page-row py-10 md:py-16">
+          <div className="md:col-start-2">
             <div className="flex flex-col gap-1">
               {teamMembers.map((member) => (
                 <div key={member.id} className="text-sm">
