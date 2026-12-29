@@ -395,7 +395,7 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
     "image": project.banner_media ? normalizeImageUrl(project.banner_media) : null,
     "creator": {
       "@type": "Organization",
-      "name": "StudioBomonty"
+      "name": "Studio Bomonty"
     },
     "dateCreated": project.created_at,
     "dateModified": project.updated_at,
@@ -412,7 +412,7 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
   return (
     <>
       <SEO 
-        title={`${project.title} - StudioBomonty`}
+        title={`${project.title} - Studio Bomonty`}
         description={project.subtitle}
         image={project.banner_media ? normalizeImageUrl(project.banner_media) : "https://studiobomontyy.vercel.app/images/project-og.jpg"}
         schema={schema}

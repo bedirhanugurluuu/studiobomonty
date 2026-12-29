@@ -19,9 +19,9 @@ export default function Home({ projects, introBanner }: HomeProps) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "StudioBomonty - Creative Portfolio & Design Studio",
+    "name": "Studio Bomonty",
     "url": "https://studiobomontyy.vercel.app",
-    "description": "StudioBomonty is a creative design studio specializing in brand strategy, visual design, and digital experiences.",
+    "description": "Studio Bomonty is a creative design studio specializing in brand strategy, visual design, and digital experiences.",
     "potentialAction": {
       "@type": "SearchAction",
       "target": "https://studiobomontyy.vercel.app/projects?search={search_term_string}",
@@ -29,7 +29,7 @@ export default function Home({ projects, introBanner }: HomeProps) {
     },
     "publisher": {
       "@type": "Organization",
-      "name": "StudioBomonty",
+      "name": "Studio Bomonty",
       "logo": {
         "@type": "ImageObject",
         "url": "https://studiobomontyy.vercel.app/images/logo.png"
@@ -40,8 +40,8 @@ export default function Home({ projects, introBanner }: HomeProps) {
   return (
     <>
       <SEO 
-        title="StudioBomonty - Creative Portfolio & Design Studio"
-        description="StudioBomonty is a creative design studio specializing in brand strategy, visual design, and digital experiences. We create compelling stories that leave lasting impressions."
+        title="Studio Bomonty"
+        description="Studio Bomonty is a creative design studio specializing in brand strategy, visual design, and digital experiences. We create compelling stories that leave lasting impressions."
         image="https://studiobomontyy.vercel.app/images/og-image.jpg"
         schema={schema}
       />

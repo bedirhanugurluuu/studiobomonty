@@ -61,12 +61,12 @@ export default function BlogPage({ news, initialBanner = null }: Props) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "Blog",
-    "name": "Journal - StudioBomonty",
+    "name": "Journal - Studio Bomonty",
     "description": "Insights, thoughts, and stories from our creative journey. Explore our latest articles on design, branding, and digital experiences.",
     "url": "https://studiobomontyy.vercel.app/blog",
     "publisher": {
       "@type": "Organization",
-      "name": "StudioBomonty",
+      "name": "Studio Bomonty",
       "logo": {
         "@type": "ImageObject",
         "url": "https://studiobomontyy.vercel.app/images/logo.png"
@@ -78,7 +78,7 @@ export default function BlogPage({ news, initialBanner = null }: Props) {
       "description": article.title,
       "author": {
         "@type": "Organization",
-        "name": "StudioBomonty"
+        "name": "Studio Bomonty"
       },
       "datePublished": article.published_at,
       "dateModified": article.updated_at,
@@ -91,7 +91,7 @@ export default function BlogPage({ news, initialBanner = null }: Props) {
   return (
     <>
       <SEO 
-        title="Journal - StudioBomonty"
+        title="Journal - Studio Bomonty"
         description="Insights, thoughts, and stories from our creative journey. Explore our latest articles on design, branding, and digital experiences."
         image="https://studiobomontyy.vercel.app/images/blog-og.jpg"
         schema={schema}
