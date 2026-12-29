@@ -15,3 +15,22 @@ const HOME_SERVICE_NAMES = ["Photography", "Art Direction", "Branding", "Campaig
 export const HOME_SERVICES = HOME_SERVICE_NAMES.flatMap((name) =>
   ABOUT_SERVICES.filter((s) => s.name === name).map(({ name, text }) => ({ name, text }))
 );
+
+const bannerFilm = (name: string) => ({
+  poster: `/banner/v1-${name}.webp`,
+  sources: [
+    { src: `/banner/v1-${name}.av1.mp4`, type: 'video/mp4; codecs="av01.0.08M.08"' },
+    { src: `/banner/v1-${name}.mp4`, type: "video/mp4" },
+  ],
+});
+
+/**
+ * Ana sayfa filmi (public/banner). Panelde `replaces` dosyası durduğu sürece bu film oynar;
+ * panelden yeni bir banner yüklenirse o geçerli olur. Dosyalar süresiz önbelleğe alınır:
+ * değiştirirken adındaki sürümü (v1) artır.
+ */
+export const STUDIO_BANNER = {
+  replaces: "/uploads/intro-banner-1763318101719-ow4dq7fyt1.mp4",
+  desktop: bannerFilm("desktop"),
+  mobile: bannerFilm("mobile"),
+};
