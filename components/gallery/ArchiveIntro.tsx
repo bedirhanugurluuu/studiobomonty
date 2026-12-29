@@ -15,8 +15,8 @@ export default function ArchiveIntro() {
 
   return (
     <p className={styles.intro} style={{ opacity }}>
-      A selection of our past work: single frames from different shoots, clients
-      and years.
+      <span className={styles.line}>A selection of our past work: single frames </span>
+      <span className={styles.line}>from different shoots, clients and years.</span>
     </p>
   );
 }

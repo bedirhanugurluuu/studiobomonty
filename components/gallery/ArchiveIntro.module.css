@@ -3,21 +3,19 @@
   left: 16px;
   bottom: 24px;
   z-index: 10;
-  max-width: 17em;
   margin: 0;
   color: #fff;
-  font-size: 18px;
+  font-size: min(16px, 4.1vw);
   font-weight: 500;
-  line-height: 1.15;
+  line-height: 1.25;
   letter-spacing: -0.02em;
-  text-wrap: balance;
   pointer-events: none;
 }
 
-@media (min-width: 768px) {
-  .intro {
-    font-size: 22px;
-  }
+/* Always two lines, whatever the screen size. */
+.line {
+  display: block;
+  white-space: nowrap;
 }
 
 /* The 3D scene scales with the height of the window, so there is only free
@@ -26,7 +24,7 @@
   .intro {
     top: 50%;
     bottom: auto;
-    max-width: 13em;
+    font-size: clamp(14px, 1.05vw, 20px);
     transform: translateY(-50%);
   }
 }
