@@ -40,8 +40,7 @@ export default function SEO({
     "logo": "https://studiobomontyy.vercel.app/images/logo.png",
     "description": "Creative design studio specializing in brand strategy and visual design",
     "sameAs": [
-      "https://instagram.com/studiobomonty",
-      "https://linkedin.com/company/studiobomonty"
+      "https://instagram.com/studiobomonty"
     ]
   };
 

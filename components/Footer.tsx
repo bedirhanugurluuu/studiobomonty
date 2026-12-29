@@ -1,113 +1,125 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { fetchFooter } from "@/lib/api";
-import type { Footer } from "@/lib/api";
+import { fetchContactContent, fetchFooter } from "@/lib/api";
+import { formatPhone } from "@/lib/format";
+import { logotype, monogram } from "@/lib/brand-marks";
+import styles from "./Footer.module.css";
 
 const INSTAGRAM = "https://www.instagram.com/studiobomonty";
 
-// Paneldeki footer verisinin eksiklerini tamamlar: Archive, güncel yıl, boş sosyal linkler
-const withArchive = (items: Footer["sitemap_items"]) => {
-    if (items.some((item) => item.link === "/gallery")) return items;
-    const at = items.findIndex((item) => item.link === "/contact");
-    const list = [...items];
-    list.splice(at < 0 ? list.length : at, 0, { name: "Archive", link: "/gallery" });
-    return list;
+// Panel yüklenene kadar (ya da yüklenemezse) gösterilen bilgiler
+const defaults = {
+  menu: [
+    { name: "Projects", link: "/projects" },
+    { name: "About", link: "/about" },
+    { name: "Archive", link: "/gallery" },
+    { name: "Contact", link: "/contact" },
+  ],
+  address: "Firuzağa, Çukurcuma Street Beyoğlu, 34425, Istanbul/Türkiye",
+  addressLink: "",
+  email: "arzu@bomonty.com",
+  phone: "+90(532)2461571",
+  instagram: INSTAGRAM,
 };
-const realSocials = (items: Footer["social_items"]) =>
-    items
-        .map((item) => (item.link === "#" && item.name === "Instagram" ? { ...item, link: INSTAGRAM } : item))
-        .filter((item) => item.link && item.link !== "#");
-const copyright = (text: string) =>
-    text.replace("All Right Reserved", "All Rights Reserved").replace(/©\s?\d{4}\.?/, `©${new Date().getFullYear()}`);
+type Info = typeof defaults;
+
+let cache: Info | null = null;
+
+async function load(): Promise<Info> {
+  const [footer, contact] = await Promise.all([
+    fetchFooter().catch(() => null),
+    fetchContactContent().catch(() => null),
+  ]);
+  const instagram = footer?.social_items?.find((item) => item.name.toLowerCase() === "instagram")?.link;
+  return {
+    ...defaults,
+    address: contact?.address || defaults.address,
+    addressLink: contact?.address_link || defaults.addressLink,
+    email: contact?.email || defaults.email,
+    phone: contact?.phone || defaults.phone,
+    instagram: instagram && instagram !== "#" ? instagram : INSTAGRAM,
+  };
+}
 
 export default function Footer() {
-    const [footer, setFooter] = useState<Footer | null>(null);
-    const [loading, setLoading] = useState(true);
+  const [info, setInfo] = useState<Info>(cache ?? defaults);
 
-    useEffect(() => {
-        fetchFooter()
-          .then((data) => {
-            if (data) {
-              setFooter(data);
-            }
-          })
-          .catch((error) => {
-            console.error('Footer yükleme hatası:', error);
-          })
-          .finally(() => {
-            setLoading(false);
-          });
-    }, []);
+  useEffect(() => {
+    if (cache) return;
+    let alive = true;
+    load().then((data) => {
+      cache = data;
+      if (alive) setInfo(data);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
 
-    // Loading durumunda hiçbir şey gösterme
-    if (loading || !footer) {
-        return null;
-    }
+  return (
+    <footer className={styles.footer}>
+      <div className={styles.columns}>
+        <div className={styles.office}>
+          <h2 className={styles.label}>Office</h2>
+          <address className={styles.address}>
+            {info.addressLink ? (
+              <a href={info.addressLink} target="_blank" rel="noopener noreferrer">
+                {info.address}
+              </a>
+            ) : (
+              info.address
+            )}
+          </address>
+        </div>
 
-    return (
-        <footer className="bg-black text-white relative bottom-0 px-7 pt-25 pb-15 md:px-9" style={{ zIndex: '1' }}>
-            <div className="mx-auto">
-                {/* Line */}
-                <div className="border-t border-white opacity-25" />
+        <nav className={styles.menu} aria-label="Footer">
+          <h2 className={styles.label}>Menu</h2>
+          <ul>
+            {info.menu.map((item) => (
+              <li key={item.link}>
+                <Link href={item.link}>{item.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-                {/* Grid */}
-                <div className="grid grid-cols-1 gap-10 pt-10 text-sm md:gap-0 md:grid-cols-[27fr_24fr_49fr]">
-                    {/* Logo */}
-                    <div className="flex flex-col items-start gap-4">
-                        <Link href="/" className="inline-flex items-center">
-                            <Image src="/images/logo.png" alt="Studio Bomonty" width={156} height={24} className="-ml-[5px] h-auto w-[156px]" />
-                        </Link>
-                    </div>
+        <div className={styles.contact}>
+          <h2 className={styles.label}>New Business</h2>
+          <ul>
+            <li>
+              <a href={`mailto:${info.email}`}>{info.email}</a>
+            </li>
+            <li>
+              <a href={`tel:${info.phone.replace(/[^+\d]/g, "")}`}>{formatPhone(info.phone)}</a>
+            </li>
+          </ul>
+        </div>
 
-                    {/* Sitemap */}
-                    <div className="flex flex-col gap-4">
-                        <ul className="space-y-2">
-                            {withArchive(footer.sitemap_items).map((item, i) => (
-                                <li key={i} className="mb-0">
-                                    <a
-                                        href={item.link}
-                                        className="group uppercase relative inline-block text-white text-md font-medium"
-                                    >
-                                        <span className="relative inline-block">
-                                            {item.name}
-                                        </span>
-                                        <span className="pointer-events-none absolute left-0 bottom-0 block h-[1px] w-full origin-left scale-x-0 bg-white transition-transform duration-300 ease-out group-hover:scale-x-100" />
-                                    </a>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
+        <div className={styles.follow}>
+          <h2 className={styles.label}>Follow</h2>
+          <a href={info.instagram} target="_blank" rel="noopener noreferrer">
+            Instagram
+          </a>
+        </div>
+      </div>
 
-                    {/* Socials */}
-                    <div className="flex flex-col gap-4">
-                        <ul className="space-y-2">
-                            {realSocials(footer.social_items).map((item, i) => (
-                                <li key={i} className="mb-0">
-                                    <a
-                                        href={item.link}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="group relative uppercase inline-block text-white text-md font-medium"
-                                    >
-                                        <span className="relative inline-block">
-                                            {item.name}
-                                        </span>
-                                        <span className="pointer-events-none absolute left-0 bottom-0 block h-[1px] w-full origin-left scale-x-0 bg-white transition-transform duration-300 ease-out group-hover:scale-x-100" />
-                                    </a>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                </div>
+      <Link href="/" className={styles.mark} aria-label="Studio Bomonty, home">
+        <svg className={styles.logotype} viewBox={logotype.viewBox} aria-hidden="true">
+          <path d={logotype.path} />
+        </svg>
+        <svg className={styles.monogram} viewBox={monogram.viewBox} aria-hidden="true">
+          <path d={monogram.path} />
+        </svg>
+      </Link>
 
-                {/* Bottom Text */}
-                <div className="mt-18 text-xs font-medium text-white/55 md:pl-[27%]" style={{ letterSpacing: 0 }}>
-                    {copyright(footer.copyright_text)}
-                </div>
-            </div>
-        </footer>
-    );
+      <div className={styles.legal}>
+        <p suppressHydrationWarning>© {new Date().getFullYear()} Studio Bomonty</p>
+        <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+          Back to Top
+        </button>
+      </div>
+    </footer>
+  );
 }
