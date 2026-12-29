@@ -6,6 +6,43 @@
   --foreground: #ffffff;
 }
 
+/* Sitenin ortak hizası: her sayfada yazılar --g kenarından ve 27/73 çizgisinden başlar,
+   menü ve footer da aynı çizgileri kullanır. */
+:root {
+  --g: 28px;
+}
+@media (min-width: 768px) {
+  :root {
+    --g: 36px;
+  }
+  .page-row {
+    display: grid;
+    grid-template-columns: minmax(0, 27fr) minmax(0, 73fr);
+  }
+}
+.page-row {
+  padding-left: var(--g);
+  padding-right: var(--g);
+}
+.page-label {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.75;
+  text-transform: uppercase;
+}
+@media (min-width: 1120px) {
+  .page-label {
+    font-size: 20px;
+    line-height: 1.4;
+  }
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 1px solid rgb(255 255 255 / 0.7);
+  outline-offset: 4px;
+}
+
 html {
   background-color: var(--background);
 }

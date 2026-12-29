@@ -135,9 +135,9 @@ export default function ContactPage({ content }: ContactPageProps) {
           <div className="pointer-events-none absolute inset-0" style={{ background: "linear-gradient(rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0) 100%)" }} />
           
           {/* Title Overlay */}
-          <div className="absolute inset-0 flex items-end justify-center p-6">
+          <div className="page-row absolute inset-x-0 bottom-0 pb-8">
             {!!titleWords.length && (
-              <h1 className="max-w-3xl text-3xl font-medium uppercase leading-tight text-white md:text-7xl text-center" style={{ lineHeight: ".9" }}>
+              <h1 className="max-w-3xl text-3xl font-medium uppercase leading-tight text-white md:col-start-2 md:text-[min(72px,6.3vw)]" style={{ lineHeight: ".9" }}>
                 {titleWords.map((word, idx) => (
                   <span key={`title-${word}-${idx}`} className="inline-block" style={{ lineHeight: ".9" }}>
                     <span
@@ -162,11 +162,11 @@ export default function ContactPage({ content }: ContactPageProps) {
       )}
 
       {/* Content Section - Two Columns */}
-      <div className="px-4 py-16">
-        <div className="grid lg:grid-cols-2 gap-12">
+      <div className="page-row py-16 md:py-24">
+        <h2 className="page-label mb-5 md:mb-0">Message</h2>
+        <div className="grid gap-16 lg:grid-cols-2 lg:gap-12">
           {/* Left Column - Form */}
           <div className="max-w-md">
-            <h2 className="text-sm font-medium mb-5 opacity-40 uppercase">Message</h2>
             
             {/* Status Message */}
             {submitStatus.type && (
