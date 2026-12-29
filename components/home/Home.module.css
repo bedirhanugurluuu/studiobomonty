@@ -60,7 +60,7 @@
   opacity: 1;
 }
 
-/* selected projects: moves only when the visitor moves it */
+/* selected projects: drifts slowly in an endless loop, a plain swipe strip on phones */
 .strip {
   container-type: inline-size;
   padding-top: clamp(50px, 5vw, 90px);
@@ -93,7 +93,7 @@
   display: flex;
   gap: 16px;
   width: max-content;
-  padding: 0 var(--g) 0 calc(var(--g) + (100cqw - 2 * var(--g)) * 0.27);
+  will-change: transform;
 }
 .card {
   flex: none;
@@ -147,11 +147,6 @@
 }
 .round:hover {
   background: #3a3a3a;
-}
-.round:disabled {
-  opacity: 0.4;
-  background: #1f1f1f;
-  cursor: default;
 }
 .round svg {
   width: 16px;
@@ -290,9 +285,13 @@
   .track {
     gap: 12px;
     padding: 0 var(--g);
+    will-change: auto;
   }
   .card {
     scroll-snap-align: start;
+  }
+  .copy {
+    display: none;
   }
   .frame {
     width: 78vw;

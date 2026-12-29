@@ -7,7 +7,8 @@ const defaultHeaderSettings: HeaderSettings = {
   menu_items: [
     { id: '1', href: '/projects', label: 'PROJECTS', order: 1 },
     { id: '2', href: '/about', label: 'ABOUT', order: 2 },
-    { id: '3', href: '/archive', label: 'ARCHIVE', order: 3 }
+    { id: '3', href: '/gallery', label: 'ARCHIVE', order: 3 },
+    { id: '4', href: '/contact', label: 'CONTACT', order: 4 }
   ],
   created_at: new Date().toISOString(),
   updated_at: new Date().toISOString()
