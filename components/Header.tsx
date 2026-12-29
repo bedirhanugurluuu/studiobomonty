@@ -133,13 +133,13 @@ export default function Header() {
   return (
     <header
       className={clsx(
-        "fixed left-1/2 top-4 md:top-6 z-[80] px-4 md:p-0 w-full max-w-[680px] -translate-x-1/2 transition-all duration-500",
+        "fixed inset-x-4 top-4 z-[80] transition-all duration-500 md:inset-x-6 md:top-6",
         menuOpen && "pb-6"
       )}
     >
         <div
           className={clsx(
-            "header-container relative mx-auto overflow-hidden rounded-[10px] px-4 ring-1 ring-black/5 transition-[max-height,background-color] duration-500 ease-out backdrop-blur"
+            "header-container relative mx-auto overflow-hidden rounded-[10px] px-3 ring-1 ring-black/5 transition-[max-height,background-color] duration-500 ease-out backdrop-blur"
           )}
           style={{
             maxHeight: `${menuOpen ? BASE_CONTAINER_HEIGHT + menuHeight : BASE_CONTAINER_HEIGHT}px`,
@@ -149,14 +149,14 @@ export default function Header() {
           onMouseLeave={() => scheduleClose()}
           onMouseEnter={keepMenuOpen}
         >
-        <div className="flex items-center justify-between gap-6 py-4">
+        <div className="flex items-center justify-between py-4 md:grid md:grid-cols-[27%_1fr_auto]">
           <Link
             href="/"
             className="flex items-center"
             onClick={() => setMenuOpen(false)}
           >
             {/* Logo'yu direkt images klasöründen çekiyoruz */}
-            <div className="relative h-6 w-41">
+            <div className="relative -ml-1.5 h-6 w-41">
               <Image
                 src="/images/logo.png"
                 alt="Logo"
@@ -211,7 +211,7 @@ export default function Header() {
 
           <div className="relative flex items-center cursor-pointer">
             <button
-              className="relative flex h-6 w-6 items-center justify-center cursor-pointer"
+              className="relative flex h-6 w-6 items-center justify-end cursor-pointer"
               onMouseEnter={openMenu}
               onFocus={openMenu}
               onBlur={() => scheduleClose()}
@@ -250,7 +250,7 @@ export default function Header() {
         >
           <div
             ref={dropdownContentRef}
-            className="grid gap-6 md:gap-12 pt-4 pb-4 text-xs uppercase md:grid-cols-2"
+            className="grid gap-6 md:gap-12 pt-4 pb-4 text-xs uppercase md:grid-cols-2 md:pl-[27%]"
           >
             {navItems.length > 0 ? (
               <nav className="flex flex-col gap-1 text-sm font-medium md:col-span-2">
