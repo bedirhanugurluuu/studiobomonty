@@ -1,0 +1,32 @@
+.intro {
+  position: fixed;
+  left: 16px;
+  bottom: 24px;
+  z-index: 10;
+  max-width: 17em;
+  margin: 0;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .intro {
+    font-size: 22px;
+  }
+}
+
+/* The 3D scene scales with the height of the window, so there is only free
+   space beside it on wide windows. Elsewhere the text stays at the bottom. */
+@media (min-width: 1200px) and (min-aspect-ratio: 3 / 2) {
+  .intro {
+    top: 50%;
+    bottom: auto;
+    max-width: 13em;
+    transform: translateY(-50%);
+  }
+}
