@@ -23,7 +23,7 @@ export default function GalleryLoader({
     let last = performance.now();
 
     const tick = (now: number) => {
-      const step = Math.min(Math.max(now - last, 0), 100) * 0.12; // at most 120 per second
+      const step = Math.max(now - last, 0) * 0.2; // 0 to 100 in half a second at the fastest
       last = now;
       shown = Math.min(target.current, shown + step);
       setValue(Math.floor(shown));
@@ -33,8 +33,8 @@ export default function GalleryLoader({
       }
       timer = setTimeout(() => {
         setLeaving(true);
-        timer = setTimeout(() => done.current(), 400);
-      }, 200);
+        timer = setTimeout(() => done.current(), 250);
+      }, 100);
     };
 
     frame = requestAnimationFrame(tick);
@@ -53,7 +53,7 @@ export default function GalleryLoader({
       aria-valuenow={value}
       className={`fixed inset-0 z-50 flex items-center justify-center bg-black text-white text-[15px] font-medium tracking-[-0.02em] tabular-nums ${leaving ? '[&>span]:opacity-0' : ''}`}
     >
-      <span className="transition-opacity duration-[400ms]">{value}</span>
+      <span className="transition-opacity duration-[250ms]">{value}</span>
     </div>
   );
 }
