@@ -1,14 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Image from "next/image";
-import { fetchIntroBanner, IntroBanner as IntroBannerType, normalizeImageUrl } from "@/lib/api";
+import BannerMedia from "@/components/BannerMedia";
+import { fetchIntroBanner, IntroBanner as IntroBannerType } from "@/lib/api";
 
 interface IntroBannerProps {
   initialBanner?: IntroBannerType | null;
 }
-
-const isVideoUrl = (url: string) => /\.(mp4|webm|ogg|mov)$/i.test(url);
 
 export default function IntroBanner({ initialBanner = null }: IntroBannerProps) {
   const [banner, setBanner] = useState<IntroBannerType | null>(initialBanner ?? null);
@@ -73,92 +71,7 @@ export default function IntroBanner({ initialBanner = null }: IntroBannerProps) 
       style={{ padding: animateWords ? "15px" : "0px" }}
     >
       <div className="relative w-full overflow-hidden rounded-[10px]" style={{ height: "calc(100vh - 30px)" }}>
-        {/* Desktop Banner */}
-        {banner.image && (
-          <>
-            {isVideoUrl(normalizeImageUrl(banner.image)) ? (
-              <video
-                src={normalizeImageUrl(banner.image)}
-                className="w-full object-cover hidden lg:block"
-                autoPlay
-                muted
-                loop
-                playsInline
-                style={{ minHeight: "calc(100vh - 30px)" }}
-                preload="auto"
-              />
-            ) : (
-              <Image
-                src={normalizeImageUrl(banner.image)}
-                alt={banner.title_line1 || "Intro banner"}
-                fill
-                priority
-                quality={95}
-                sizes="100vw"
-                style={{ minHeight: "calc(100vh - 30px)" }}
-                className="object-cover hidden lg:block"
-              />
-            )}
-          </>
-        )}
-        
-        {/* Mobile Banner */}
-        {banner.mobile_image_url && (
-          <>
-            {isVideoUrl(normalizeImageUrl(banner.mobile_image_url)) ? (
-              <video
-                src={normalizeImageUrl(banner.mobile_image_url)}
-                className="w-full object-cover block lg:hidden"
-                autoPlay
-                muted
-                loop
-                playsInline
-                style={{ minHeight: "calc(100vh - 30px)" }}
-                preload="auto"
-              />
-            ) : (
-              <Image
-                src={normalizeImageUrl(banner.mobile_image_url)}
-                alt={banner.title_line1 || "Intro banner"}
-                fill
-                priority
-                quality={95}
-                sizes="100vw"
-                style={{ minHeight: "calc(100vh - 30px)" }}
-                className="object-cover block lg:hidden"
-              />
-            )}
-          </>
-        )}
-        
-        {/* Fallback: If no mobile image, show desktop on mobile too */}
-        {!banner.mobile_image_url && banner.image && (
-          <>
-            {isVideoUrl(normalizeImageUrl(banner.image)) ? (
-              <video
-                src={normalizeImageUrl(banner.image)}
-                className="w-full object-cover block lg:hidden"
-                autoPlay
-                muted
-                loop
-                playsInline
-                style={{ minHeight: "calc(100vh - 30px)" }}
-                preload="auto"
-              />
-            ) : (
-              <Image
-                src={normalizeImageUrl(banner.image)}
-                alt={banner.title_line1 || "Intro banner"}
-                fill
-                priority
-                quality={95}
-                sizes="100vw"
-                style={{ minHeight: "calc(100vh - 30px)" }}
-                className="object-cover block lg:hidden"
-              />
-            )}
-          </>
-        )}
+        <BannerMedia image={banner.image} mobileImage={banner.mobile_image_url} alt={banner.title_line1 || "Intro banner"} />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/20 to-black/10" />
 
         <div className="absolute inset-x-[13px] bottom-6 text-white md:inset-x-[21px] md:bottom-8 md:grid md:grid-cols-[27fr_73fr]">
