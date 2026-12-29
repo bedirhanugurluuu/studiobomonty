@@ -7,6 +7,7 @@ import { Mesh, LinearFilter, Raycaster, Vector2 } from "three";
 import { normalizeImageUrl, fetchGalleryItemsSSR, GalleryItem } from "@/lib/api";
 import SEO from "@/components/SEO";
 import { GetStaticProps } from "next";
+import ArchiveIntro from '@/components/gallery/ArchiveIntro';
 
 interface GalleryProps {
   items?: GalleryItem[];
@@ -608,6 +609,8 @@ export default function GalleryPage({ items: initialItems = [] }: GalleryProps) 
             </Canvas>
           </Suspense>
         </div>
+
+        {!isLoading && <ArchiveIntro />}
 
         <ImageModal
           item={selectedItem}

@@ -1,0 +1,30 @@
+.intro {
+  position: fixed;
+  left: 16px;
+  bottom: 24px;
+  z-index: 10;
+  margin: 0;
+  color: #fff;
+  font-size: min(16px, 4.1vw);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  pointer-events: none;
+}
+
+/* Always two lines, whatever the screen size. */
+.line {
+  display: block;
+  white-space: nowrap;
+}
+
+/* The 3D scene scales with the height of the window, so there is only free
+   space beside it on wide windows. Elsewhere the text stays at the bottom. */
+@media (min-width: 1200px) and (min-aspect-ratio: 3 / 2) {
+  .intro {
+    top: 50%;
+    bottom: auto;
+    font-size: clamp(14px, 1.05vw, 20px);
+    transform: translateY(-50%);
+  }
+}
