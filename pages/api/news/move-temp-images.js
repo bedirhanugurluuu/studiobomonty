@@ -1,4 +1,5 @@
 import { getSupabaseClient } from '../_helpers/supabase';
+import { requireAdmin } from '../_helpers/auth';
 
 export default async function handler(req, res) {
   // CORS headers
@@ -14,6 +15,9 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
+
+  const adminUser = await requireAdmin(req, res);
+  if (!adminUser) return;
 
   try {
     const supabase = getSupabaseClient();

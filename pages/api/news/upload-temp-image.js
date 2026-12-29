@@ -1,4 +1,5 @@
 import { getSupabaseClient } from '../_helpers/supabase';
+import { requireAdmin, sanitizeUploadFileName } from '../_helpers/auth';
 
 export const config = {
   api: {
@@ -23,11 +24,15 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
+  const adminUser = await requireAdmin(req, res);
+  if (!adminUser) return;
+
   try {
     const supabase = getSupabaseClient();
     const { file, fileName } = req.body;
+    const safeFileName = sanitizeUploadFileName(fileName);
 
-    if (!file || !fileName) {
+    if (!file || !safeFileName) {
       return res.status(400).json({ error: 'File and fileName are required' });
     }
 
@@ -35,7 +40,7 @@ export default async function handler(req, res) {
     const buffer = Buffer.from(file.split(',')[1], 'base64');
     
     // Temp klasörüne yükle: uploads/temp/{fileName}
-    const tempPath = `temp/${fileName}`;
+    const tempPath = `temp/${safeFileName}`;
     
     const { data, error } = await supabase.storage
       .from('uploads')

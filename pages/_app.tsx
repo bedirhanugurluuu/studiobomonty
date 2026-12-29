@@ -4,8 +4,10 @@ import '@/styles/globals.css'
 import type { AppProps } from 'next/app'
 import { GeistSans } from 'geist/font/sans'
 import { useEffect } from 'react'
+import { useRouter } from 'next/router'
 
 export default function App({ Component, pageProps }: AppProps) {
+  const router = useRouter();
   useEffect(() => {
     // Scroll to top on page refresh/load
     if (typeof window !== 'undefined') {
@@ -78,8 +80,7 @@ export default function App({ Component, pageProps }: AppProps) {
   };
 
   // Maintenance sayfası için Layout kullanma
-  if (Component.displayName === 'MaintenancePage' || 
-      (typeof window !== 'undefined' && window.location.pathname === '/maintenance')) {
+  if (Component.displayName === 'MaintenancePage' || router.pathname === '/maintenance') {
     return (
       <div className={GeistSans.className}>
         <Component {...pageProps} />
@@ -88,7 +89,7 @@ export default function App({ Component, pageProps }: AppProps) {
   }
 
   // Gallery sayfası için Layout kullan ama footer'ı gizle
-  const isGalleryPage = typeof window !== 'undefined' && window.location.pathname === '/gallery';
+  const isGalleryPage = router.pathname === '/gallery';
 
   return (
     <div className={GeistSans.className}>

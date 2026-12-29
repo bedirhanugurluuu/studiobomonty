@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import { requireAdmin } from './_helpers/auth';
 
 // Helper function to get Supabase client
 function getSupabaseClient() {
@@ -72,32 +73,10 @@ export default async function handler(req, res) {
         });
       }
 
-      // Get client IP
-      const clientIP = req.headers['x-forwarded-for']?.split(',')[0] || 
-                      req.headers['x-real-ip'] || 
-                      req.connection?.remoteAddress || 
-                      'unknown';
-
       const supabase = getSupabaseClient();
       
-      // Rate limiting: Check recent submissions from same IP (last 1 hour)
-      const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
-      const { data: recentIPSubmissions } = await supabase
-        .from('contact_submissions')
-        .select('id, created_at')
-        .gte('created_at', oneHourAgo)
-        .limit(10);
-      
-      // IP bazlı rate limiting: 1 saatte maksimum 5 istek
-      const ipSubmissionCount = recentIPSubmissions?.length || 0;
-      if (ipSubmissionCount >= 5) {
-        return res.status(429).json({ 
-          error: 'Rate limit exceeded',
-          details: 'Too many requests from this IP. Please try again later.'
-        });
-      }
-
       // Email bazlı rate limiting: Aynı email'den 1 saatte maksimum 3 istek
+      const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
       const { data: recentEmailSubmissions } = await supabase
         .from('contact_submissions')
         .select('id, created_at')
@@ -145,6 +124,9 @@ export default async function handler(req, res) {
     }
   } else if (req.method === 'GET') {
     // Admin: Get all submissions
+    const adminUser = await requireAdmin(req, res);
+    if (!adminUser) return;
+
     try {
       if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
         return res.status(500).json({ 
@@ -164,7 +146,7 @@ export default async function handler(req, res) {
         .order('created_at', { ascending: false })
         .range(offset, offset + limit - 1);
 
-      if (isRead !== null) {
+      if (isRead === 'true' || isRead === 'false') {
         query = query.eq('is_read', isRead === 'true');
       }
 
@@ -192,6 +174,9 @@ export default async function handler(req, res) {
     }
   } else if (req.method === 'PUT') {
     // Admin: Update submission (mark as read/unread)
+    const adminUser = await requireAdmin(req, res);
+    if (!adminUser) return;
+
     try {
       if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
         return res.status(500).json({ 
@@ -241,6 +226,9 @@ export default async function handler(req, res) {
     }
   } else if (req.method === 'DELETE') {
     // Admin: Delete submission
+    const adminUser = await requireAdmin(req, res);
+    if (!adminUser) return;
+
     try {
       if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
         return res.status(500).json({ 
