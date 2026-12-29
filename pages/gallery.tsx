@@ -471,7 +471,7 @@ export default function GalleryPage({ items: initialItems = [] }: GalleryProps) 
   return (
     <>
       <SEO
-        title="Gallery Studio - StudioBomonty"
+        title="Archive - Studio Bomonty"
         description="Explore our creative work in an immersive 3D gallery experience"
         image="https://studiobomontyy.vercel.app/images/og-image.jpg"
       />

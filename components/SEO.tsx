@@ -16,13 +16,13 @@ interface SEOProps {
 }
 
 export default function SEO({
-  title = "StudioBomonty - Creative Portfolio & Design Studio",
-  description = "StudioBomonty is a creative design studio specializing in brand strategy, visual design, and digital experiences. We create compelling stories that leave lasting impressions.",
+  title = "Studio Bomonty",
+  description = "Studio Bomonty is a creative design studio specializing in brand strategy, visual design, and digital experiences. We create compelling stories that leave lasting impressions.",
   image = "https://studiobomontyy.vercel.app/images/og-image.jpg",
   type = "website",
   publishedTime,
   modifiedTime,
-  author = "StudioBomonty",
+  author = "Studio Bomonty",
   section,
   tags = [],
   schema,
@@ -35,7 +35,7 @@ export default function SEO({
   const defaultSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "StudioBomonty",
+    "name": "Studio Bomonty",
     "url": "https://studiobomontyy.vercel.app",
     "logo": "https://studiobomontyy.vercel.app/images/logo.png",
     "description": "Creative design studio specializing in brand strategy and visual design",
@@ -51,6 +51,11 @@ export default function SEO({
       <meta name="description" content={description} />
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       
+      {/* Sekme ikonu: SB monogramı, marka yeşili */}
+      <link rel="icon" href="/favicon.ico" sizes="32x32" />
+      <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+      <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
       {/* Canonical URL */}
       <link rel="canonical" href={url} />
       
@@ -60,7 +65,7 @@ export default function SEO({
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={image} />
-      <meta property="og:site_name" content="StudioBomonty" />
+      <meta property="og:site_name" content="Studio Bomonty" />
       <meta property="og:locale" content="en_US" />
       
       {/* Twitter */}

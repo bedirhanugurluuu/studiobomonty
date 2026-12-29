@@ -90,11 +90,11 @@ export default function BlogDetailPage({ article, relatedArticles }: Props) {
     "image": article.image_path ? normalizeImageUrl(article.image_path) : null,
     "author": {
       "@type": "Organization",
-      "name": "StudioBomonty"
+      "name": "Studio Bomonty"
     },
     "publisher": {
       "@type": "Organization",
-      "name": "StudioBomonty",
+      "name": "Studio Bomonty",
       "logo": {
         "@type": "ImageObject",
         "url": "https://studiobomontyy.vercel.app/images/logo.png"
@@ -113,13 +113,13 @@ export default function BlogDetailPage({ article, relatedArticles }: Props) {
   return (
     <>
       <SEO 
-        title={`${article.title} - StudioBomonty Journal`}
+        title={`${article.title} - Studio Bomonty Journal`}
         description={article.title}
         image={article.image_path ? normalizeImageUrl(article.image_path) : "https://studiobomontyy.vercel.app/images/blog-og.jpg"}
         type="article"
         publishedTime={article.published_at}
         modifiedTime={article.updated_at}
-        author="StudioBomonty"
+        author="Studio Bomonty"
         section={article.category_text}
         tags={[article.category_text, "design", "creative"]}
         schema={schema}

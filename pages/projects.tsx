@@ -57,7 +57,7 @@ export default function ProjectsPage({ projects: initialProjects, tabs: initialT
   const schema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "Projects - StudioBomonty",
+    "name": "Projects - Studio Bomonty",
     "description": "Explore our creative projects and design work. From brand strategy to visual design, discover how we create compelling stories.",
     "url": "https://studiobomontyy.vercel.app/projects",
     "mainEntity": {
@@ -73,7 +73,7 @@ export default function ProjectsPage({ projects: initialProjects, tabs: initialT
           "url": `https://studiobomontyy.vercel.app/projects/${project.slug}`,
           "creator": {
             "@type": "Organization",
-            "name": "StudioBomonty"
+            "name": "Studio Bomonty"
           },
           "dateCreated": project.created_at,
           "dateModified": project.updated_at
@@ -85,7 +85,7 @@ export default function ProjectsPage({ projects: initialProjects, tabs: initialT
   return (
     <>
       <SEO
-        title="Projects - StudioBomonty"
+        title="Projects - Studio Bomonty"
         description="Explore our creative projects and design work. From brand strategy to visual design, discover how we create compelling stories that leave lasting impressions."
         image="https://studiobomontyy.vercel.app/images/projects-og.jpg"
         schema={schema}

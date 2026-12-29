@@ -13,12 +13,12 @@ export default function Contact({ contactContent }: ContactPageProps) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
-    "name": "Contact - StudioBomonty",
-    "description": "Get in touch with StudioBomonty. We're here to help bring your creative vision to life.",
+    "name": "Contact - Studio Bomonty",
+    "description": "Get in touch with Studio Bomonty. We're here to help bring your creative vision to life.",
     "url": "https://studiobomontyy.vercel.app/contact",
     "mainEntity": {
       "@type": "Organization",
-      "name": "StudioBomonty",
+      "name": "Studio Bomonty",
       "contactPoint": {
         "@type": "ContactPoint",
         "telephone": contactContent.phone,
@@ -33,8 +33,8 @@ export default function Contact({ contactContent }: ContactPageProps) {
   return (
     <>
       <SEO 
-        title={`${contactContent.title} - StudioBomonty`}
-        description="Get in touch with StudioBomonty. We're here to help bring your creative vision to life. Contact us for brand strategy, design, and development services."
+        title={`${contactContent.title} - Studio Bomonty`}
+        description="Get in touch with Studio Bomonty. We're here to help bring your creative vision to life. Contact us for brand strategy, design, and development services."
         image={contactContent.image_path ? `https://hyjzyillgvjuuuktfqum.supabase.co/storage/v1/object/public/uploads/${contactContent.image_path}` : "https://studiobomontyy.vercel.app/images/contact-og.jpg"}
         schema={schema}
       />

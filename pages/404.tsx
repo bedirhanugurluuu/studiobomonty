@@ -4,7 +4,7 @@ import SEO from "@/components/SEO";
 export default function Custom404() {
   return (
     <>
-      <SEO title="Page not found - StudioBomonty" description="The page you're looking for doesn't exist." />
+      <SEO title="Page not found - Studio Bomonty" description="The page you're looking for doesn't exist." />
       <section className="page-row min-h-[80vh] content-end pt-50 pb-16 text-white">
         <p className="page-label mb-3.5 md:mb-0">404</p>
         <div>

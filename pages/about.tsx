@@ -15,12 +15,12 @@ export default function AboutPage({ aboutContent, projects, tabs }: AboutPagePro
   const schema = {
     "@context": "https://schema.org",
     "@type": "AboutPage",
-    "name": "About - StudioBomonty",
+    "name": "About - Studio Bomonty",
     "description": aboutContent?.description || "A collective of visionaries shaping tomorrow, where creativity and innovation intersect.",
     "url": "https://studiobomontyy.vercel.app/about",
       "mainEntity": {
         "@type": "Organization",
-        "name": "StudioBomonty",
+        "name": "Studio Bomonty",
         "description": aboutContent?.description || "Creative design studio specializing in brand strategy and visual design"
       }
   };
@@ -28,7 +28,7 @@ export default function AboutPage({ aboutContent, projects, tabs }: AboutPagePro
   return (
     <>
       <SEO 
-        title={`${aboutContent?.title || "About"} - StudioBomonty`}
+        title={`${aboutContent?.title || "About"} - Studio Bomonty`}
         description={aboutContent?.description || "A collective of visionaries shaping tomorrow, where creativity and innovation intersect. Our studio is built on the belief that bold ideas and meticulous execution drive meaningful design."}
         image={aboutContent?.image_path ? `https://hyjzyillgvjuuuktfqum.supabase.co/storage/v1/object/public/uploads/${aboutContent.image_path}` : "https://studiobomontyy.vercel.app/images/about-og.jpg"}
         schema={schema}
