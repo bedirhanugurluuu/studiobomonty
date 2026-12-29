@@ -1,24 +1,16 @@
-import React, { Suspense } from "react";
-import dynamic from "next/dynamic";
+import React from "react";
 import { GetStaticProps } from 'next';
-import { fetchAbout, AboutContent, fetchProjectsSSR, Project, fetchServicesSSR, Service, fetchRecognitionWithItemsSSR, Recognition, RecognitionItem, fetchClientsWithSettingsSSR, ClientsSettings, Client, fetchLatestProjectsBannerSSR, LatestProjectsBanner } from '@/lib/api';
+import { fetchAbout, AboutContent, fetchProjectsSSR, fetchProjectTabsSSR, ProjectTab } from '@/lib/api';
+import AboutPageContent, { AboutProject } from '@/components/about/AboutPageContent';
 import SEO from '@/components/SEO';
-
-const AnimatedAbout = dynamic(() => import("@/components/AnimatedAbout"), {
-});
 
 interface AboutPageProps {
   aboutContent: AboutContent;
-  projects: Project[];
-  services: Service[];
-  recognition: Recognition | null;
-  recognitionItems: RecognitionItem[];
-  clientsSettings: ClientsSettings | null;
-  clients: Client[];
-  latestProjectsBanner: LatestProjectsBanner | null;
+  projects: AboutProject[];
+  tabs: ProjectTab[];
 }
 
-export default function AboutPage({ aboutContent, projects, services, recognition, recognitionItems, clientsSettings, clients, latestProjectsBanner }: AboutPageProps) {
+export default function AboutPage({ aboutContent, projects, tabs }: AboutPageProps) {
   // Schema for about page
   const schema = {
     "@context": "https://schema.org",
@@ -41,32 +33,33 @@ export default function AboutPage({ aboutContent, projects, services, recognitio
         image={aboutContent?.image_path ? `https://hyjzyillgvjuuuktfqum.supabase.co/storage/v1/object/public/uploads/${aboutContent.image_path}` : "https://studiobomonty.vercel.app/images/about-og.jpg"}
         schema={schema}
       />
-      <AnimatedAbout initialContent={aboutContent} initialProjects={projects} initialServices={services} initialRecognition={recognition} initialRecognitionItems={recognitionItems} initialClientsSettings={clientsSettings} initialClients={clients} initialLatestProjectsBanner={latestProjectsBanner} />
+      <AboutPageContent content={aboutContent} projects={projects} tabs={tabs} />
     </>
   );
 }
 
 export const getStaticProps: GetStaticProps = async () => {
   try {
-    const [aboutContent, projects, services, recognitionData, clientsData, latestProjectsBanner] = await Promise.all([
+    const [aboutContent, allProjects, tabs] = await Promise.all([
       fetchAbout(),
       fetchProjectsSSR(),
-      fetchServicesSSR(),
-      fetchRecognitionWithItemsSSR(),
-      fetchClientsWithSettingsSSR(),
-      fetchLatestProjectsBannerSSR()
+      fetchProjectTabsSSR()
     ]);
+
+    // Sayfaya yalnızca kullanılan alanları gönder
+    const projects = allProjects.map(({ slug, title, client_name, banner_media, project_tab_ids }) => ({
+      slug,
+      title,
+      client_name: client_name || '',
+      banner_media: banner_media || '',
+      project_tab_ids: project_tab_ids || []
+    }));
 
     return {
       props: {
         aboutContent,
         projects,
-        services,
-        recognition: recognitionData.recognition,
-        recognitionItems: recognitionData.items,
-        clientsSettings: clientsData.settings,
-        clients: clientsData.clients,
-        latestProjectsBanner
+        tabs
       },
       revalidate: 300 // 5 dakikada bir yenile (daha uzun cache)
     };
@@ -99,12 +92,8 @@ export const getStaticProps: GetStaticProps = async () => {
           created_at: new Date().toISOString(),
           updated_at: new Date().toISOString()
         },
-        services: [],
-        recognition: null,
-        recognitionItems: [],
-        clientsSettings: null,
-        clients: [],
-        latestProjectsBanner: null
+        projects: [],
+        tabs: []
       },
       revalidate: 60
     };
