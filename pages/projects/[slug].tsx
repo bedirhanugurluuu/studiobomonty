@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useMemo } from "react";
-import Image from "next/image";
 import AnimatedText from "@/components/AnimatedText";
 import ButtonWithHoverArrow from "@/components/ButtonWithHoverArrow";
 import Link from "next/link";
@@ -163,7 +162,7 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
                 <img
                   src={normalizeImageUrl(block.image)}
                   alt={`Gallery image order ${block.order}`}
-                  className="object-cover rounded-[10px]"
+                  className="absolute inset-0 h-full w-full object-cover rounded-[10px]"
                   sizes="100vw"
                 />
               )}
@@ -190,7 +189,7 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
                   <img  
                     src={normalizeImageUrl(block.leftImage)}
                     alt={`Gallery image order ${block.leftOrder}`}
-                    className="object-cover rounded-[10px]"
+                    className="absolute inset-0 h-full w-full object-cover rounded-[10px]"
                     sizes="(max-width: 768px) 100vw, 50vw"
                   />
                 )
@@ -213,7 +212,7 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
                   <img
                     src={normalizeImageUrl(block.rightImage)}
                     alt={`Gallery image order ${block.rightOrder}`}
-                    className="object-cover rounded-[10px]"
+                    className="absolute inset-0 h-full w-full object-cover rounded-[10px]"
                     sizes="(max-width: 768px) 100vw, 50vw"
                   />
                 )
@@ -245,7 +244,7 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
             <img
               src={normalizeImageUrl(horizontalImage)}
               alt="Gallery image order 0"
-              className="object-cover rounded-[10px]"
+              className="absolute inset-0 h-full w-full object-cover rounded-[10px]"
               sizes="100vw"
             />
           )}
@@ -272,7 +271,7 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
                 <img
                   src={normalizeImageUrl(verticalLeftImage)}
                   alt="Gallery image order 2"
-                  className="object-cover rounded-[10px]"
+                  className="absolute inset-0 h-full w-full object-cover rounded-[10px]"
                   sizes="(max-width: 768px) 100vw, 50vw"
                 />
               )
@@ -295,7 +294,7 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
                 <img
                   src={normalizeImageUrl(verticalRightImage)}
                   alt="Gallery image order 3"
-                  className="object-cover rounded-[10px]"
+                  className="absolute inset-0 h-full w-full object-cover rounded-[10px]"
                   sizes="(max-width: 768px) 100vw, 50vw"
                 />
               )
@@ -326,7 +325,7 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
                 <img
                   src={normalizeImageUrl(row.leftImage)}
                   alt={`Gallery image order ${row.leftOrder}`}
-                  className="object-cover rounded-[10px]"
+                  className="absolute inset-0 h-full w-full object-cover rounded-[10px]"
                   sizes="(max-width: 768px) 100vw, 50vw"
                 />
               )
@@ -349,7 +348,7 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
                 <img
                   src={normalizeImageUrl(row.rightImage)}
                   alt={`Gallery image order ${row.rightOrder}`}
-                  className="object-cover rounded-[10px]"
+                  className="absolute inset-0 h-full w-full object-cover rounded-[10px]"
                   sizes="(max-width: 768px) 100vw, 50vw"
                 />
               )
@@ -430,9 +429,8 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
               src={normalizeImageUrl(project.banner_media)}
               alt="Banner"
               sizes="100vw"
-              style={{ objectFit: "cover", minHeight: "calc(100vh - 30px)" }}
               fetchPriority="high"
-              className="object-cover hidden lg:block"
+              className="absolute inset-0 h-full w-full object-cover hidden lg:block"
             />
           )}
           
@@ -442,9 +440,8 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
               src={normalizeImageUrl(project.mobile_image_url)}
               alt="Banner"
               sizes="100vw"
-              style={{ objectFit: "cover", minHeight: "calc(100vh - 30px)" }}
               fetchPriority="high"
-              className="object-cover block lg:hidden"
+              className="absolute inset-0 h-full w-full object-cover block lg:hidden"
             />
           )}
           
@@ -454,8 +451,7 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
               src={normalizeImageUrl(project.banner_media)}
               alt="Banner"
               sizes="100vw"
-              style={{ objectFit: "cover", minHeight: "calc(100vh - 30px)" }}
-              className="object-cover block lg:hidden"
+              className="absolute inset-0 h-full w-full object-cover block lg:hidden"
             />
           )}
 
