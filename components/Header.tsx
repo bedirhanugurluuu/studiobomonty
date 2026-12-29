@@ -62,7 +62,7 @@ export default function Header() {
     () => [
       { id: "fallback-1", href: "/projects", label: "PROJECTS", order: 1 },
       { id: "fallback-2", href: "/about", label: "ABOUT", order: 2 },
-      { id: "fallback-3", href: "/archive", label: "ARCHIVE", order: 3 },
+      { id: "fallback-3", href: "/gallery", label: "ARCHIVE", order: 3 },
     ],
     []
   );
@@ -74,7 +74,6 @@ export default function Header() {
     return fallbackNavItems;
   }, [headerSettings?.menu_items, headerSettings, fallbackNavItems]);
 
-  const primaryNavItems = navItems.slice(0, 3);
   const activeBackground = scrolled || menuOpen || isDarkText;
 
   const openMenu = () => {
@@ -133,13 +132,13 @@ export default function Header() {
   return (
     <header
       className={clsx(
-        "fixed left-1/2 top-4 md:top-6 z-[80] px-4 md:p-0 w-full max-w-[680px] -translate-x-1/2 transition-all duration-500",
+        "fixed left-1/2 top-4 md:top-6 z-[80] px-4 md:px-6 w-full max-w-[680px] md:max-w-none -translate-x-1/2 transition-all duration-500",
         menuOpen && "pb-6"
       )}
     >
         <div
           className={clsx(
-            "header-container relative mx-auto overflow-hidden rounded-[10px] px-4 ring-1 ring-black/5 transition-[max-height,background-color] duration-500 ease-out backdrop-blur"
+            "header-container relative mx-auto overflow-hidden rounded-[10px] px-4 md:px-3 ring-1 ring-black/5 transition-[max-height,background-color] duration-500 ease-out backdrop-blur"
           )}
           style={{
             maxHeight: `${menuOpen ? BASE_CONTAINER_HEIGHT + menuHeight : BASE_CONTAINER_HEIGHT}px`,
@@ -149,14 +148,14 @@ export default function Header() {
           onMouseLeave={() => scheduleClose()}
           onMouseEnter={keepMenuOpen}
         >
-        <div className="flex items-center justify-between gap-6 py-4">
+        <div className="flex items-center justify-between gap-6 py-4 md:grid md:grid-cols-[27fr_73fr] md:gap-0">
           <Link
             href="/"
             className="flex items-center"
             onClick={() => setMenuOpen(false)}
           >
             {/* Logo'yu direkt images klasöründen çekiyoruz */}
-            <div className="relative h-6 w-41">
+            <div className="relative h-6 w-41 md:-ml-1.5">
               <Image
                 src="/images/logo.png"
                 alt="Logo"
@@ -189,16 +188,13 @@ export default function Header() {
           </Link>
 
           <nav
-            className={clsx(
-              "hidden md:flex items-center gap-6 text-sm font-medium uppercase transition-opacity duration-300",
-              menuOpen && "opacity-0 pointer-events-none"
-            )}
+            className="hidden md:flex items-center gap-6 text-sm font-medium uppercase"
           >
-            {primaryNavItems.length > 0 && primaryNavItems.map((item: any) => (
+            {navItems.map((item: any) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="group relative block"
+                className={clsx("group relative block", item.href === "/contact" && "ml-auto")}
                 onClick={() => setMenuOpen(false)}
               >
                 <span className="relative inline-block text-white transition-transform duration-300 uppercase">
@@ -209,7 +205,8 @@ export default function Header() {
             ))}
           </nav>
 
-          <div className="relative flex items-center cursor-pointer">
+          {/* Açılır menü yalnızca telefonda; masaüstünde bütün linkler barda */}
+          <div className="relative flex items-center cursor-pointer md:hidden">
             <button
               className="relative flex h-6 w-6 items-center justify-center cursor-pointer"
               onMouseEnter={openMenu}
@@ -241,7 +238,7 @@ export default function Header() {
 
         <div
           className={clsx(
-            "menu-open overflow-hidden text-xs uppercase transition-[max-height] duration-500 ease-out",
+            "menu-open md:hidden overflow-hidden text-xs uppercase transition-[max-height] duration-500 ease-out",
             menuOpen ? "pointer-events-auto" : "pointer-events-none"
           )}
           style={{ maxHeight: `${menuOpen ? menuHeight : 0}px` }}
