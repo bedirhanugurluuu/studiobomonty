@@ -8,6 +8,7 @@ import { normalizeImageUrl, fetchGalleryItemsSSR, GalleryItem } from "@/lib/api"
 import SEO from "@/components/SEO";
 import { GetStaticProps } from "next";
 import ArchiveIntro from '@/components/gallery/ArchiveIntro';
+import GalleryLoader from '@/components/gallery/GalleryLoader';
 
 interface GalleryProps {
   items?: GalleryItem[];
@@ -116,11 +117,11 @@ function LoadingSphere({ position }: { position: [number, number, number] }) {
 function Scene({ 
   items, 
   onImageClick,
-  onAllTexturesLoaded
+  onProgress
 }: { 
   items: GalleryItem[]; 
   onImageClick: (item: GalleryItem) => void;
-  onAllTexturesLoaded?: () => void;
+  onProgress?: (progress: number) => void;
 }) {
   const { camera, gl, scene } = useThree();
   const raycaster = useMemo(() => new Raycaster(), []);
@@ -306,10 +307,8 @@ function Scene({
 
   const handleTextureLoaded = useCallback(() => {
     loadedTexturesRef.current += 1;
-    if (loadedTexturesRef.current >= totalTexturesRef.current) {
-      onAllTexturesLoaded?.();
-    }
-  }, [onAllTexturesLoaded]);
+    onProgress?.(Math.min(1, loadedTexturesRef.current / totalTexturesRef.current));
+  }, [onProgress]);
 
   // Reset counter when items change
   useEffect(() => {
@@ -341,115 +340,6 @@ function Scene({
         autoRotateSpeed={0.3}
       />
     </>
-  );
-}
-
-// Loading Component
-function GalleryLoader() {
-  return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black">
-      <div className="preloader-1">
-        <div>Loading</div>
-        <span className="line line-1"></span>
-        <span className="line line-2"></span>
-        <span className="line line-3"></span>
-        <span className="line line-4"></span>
-        <span className="line line-5"></span>
-        <span className="line line-6"></span>
-        <span className="line line-7"></span>
-        <span className="line line-8"></span>
-        <span className="line line-9"></span>
-      </div>
-
-      <div className="preloader-2">
-        <span className="line line-1"></span>
-        <span className="line line-2"></span>
-        <span className="line line-3"></span>
-        <span className="line line-4"></span>
-        <span className="line line-5"></span>
-        <span className="line line-6"></span>
-        <span className="line line-7"></span>
-        <span className="line line-8"></span>
-        <span className="line line-9"></span>
-        <div>Loading</div>
-      </div>
-
-      <style jsx>{`
-        .preloader-1 {
-          margin: 100px auto 0;
-          width: 66px;
-          height: 12px;
-        }
-
-        .preloader-2 {
-          margin: 120px auto 0;
-        }
-
-        div {
-          color: #fff;
-          margin: 5px 0;
-          text-transform: uppercase;
-          text-align: center;
-          font-family: 'Arial', sans-serif;
-          font-size: 10px;
-          letter-spacing: 2px;
-        }
-
-        .preloader-1 .line {
-          width: 1px;
-          height: 12px;
-          background: #fff;
-          margin: 0 1px;
-          display: inline-block;
-          animation: opacity-1 1000ms infinite ease-in-out;
-        }
-
-        .preloader-2 .line {
-          width: 1px;
-          height: 12px;
-          background: #fff;
-          margin: 0 1px;
-          display: inline-block;
-          animation: opacity-2 1000ms infinite ease-in-out;
-        }
-
-        .preloader-1 .line-1, .preloader-2 .line-1 { animation-delay: 800ms; }
-        .preloader-1 .line-2, .preloader-2 .line-2 { animation-delay: 600ms; }
-        .preloader-1 .line-3, .preloader-2 .line-3 { animation-delay: 400ms; }
-        .preloader-1 .line-4, .preloader-2 .line-4 { animation-delay: 200ms; }
-        .preloader-1 .line-6, .preloader-2 .line-6 { animation-delay: 200ms; }
-        .preloader-1 .line-7, .preloader-2 .line-7 { animation-delay: 400ms; }
-        .preloader-1 .line-8, .preloader-2 .line-8 { animation-delay: 600ms; }
-        .preloader-1 .line-9, .preloader-2 .line-9 { animation-delay: 800ms; }
-
-        @keyframes opacity-1 { 
-          0% { 
-            opacity: 1;
-          }
-          50% { 
-            opacity: 0;
-          }
-          100% { 
-            opacity: 1;
-          }  
-        }
-
-        @keyframes opacity-2 { 
-          0% { 
-            opacity: 1;
-            height: 15px;
-          }
-          50% { 
-            opacity: 0;
-            height: 12px;
-          }
-          100% { 
-            opacity: 1;
-            height: 15px;
-          }  
-        }
-      `}</style>
-    </div>
   );
 }
 
@@ -559,6 +449,7 @@ export default function GalleryPage({ items: initialItems = [] }: GalleryProps) 
   const [selectedItem, setSelectedItem] = useState<GalleryItem | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [progress, setProgress] = useState(0);
 
   // Use items from props (fetched via getStaticProps)
   useEffect(() => {
@@ -566,14 +457,6 @@ export default function GalleryPage({ items: initialItems = [] }: GalleryProps) 
       setItems(initialItems);
     }
   }, [initialItems]);
-
-  // Tüm texture'lar yüklendiğinde çağrılır
-  const handleAllTexturesLoaded = useCallback(() => {
-    // Texture'lar yüklendi, loading'i kapat
-    setTimeout(() => {
-      setIsLoading(false);
-    }, 300);
-  }, []);
 
   const handleImageClick = (item: GalleryItem) => {
     setSelectedItem(item);
@@ -593,8 +476,8 @@ export default function GalleryPage({ items: initialItems = [] }: GalleryProps) 
         image="https://studiobomonty.vercel.app/images/og-image.jpg"
       />
       <div className="bg-black" style={{ minHeight: '150vh' }}>
-        {isLoading && <GalleryLoader />}
-        <div className={`fixed inset-0 w-full h-full ${isLoading ? 'opacity-0' : 'opacity-100'} transition-opacity duration-500`}>
+        {isLoading && <GalleryLoader progress={progress} onDone={() => setIsLoading(false)} />}
+        <div className={`fixed inset-0 w-full h-full ${isLoading ? 'opacity-0' : 'opacity-100'} transition-opacity duration-1000`}>
           <Suspense fallback={
             <div className="h-full w-full flex items-center justify-center text-white">
               <p>Loading gallery...</p>
@@ -604,7 +487,7 @@ export default function GalleryPage({ items: initialItems = [] }: GalleryProps) 
               <Scene 
                 items={items} 
                 onImageClick={handleImageClick}
-                onAllTexturesLoaded={handleAllTexturesLoaded}
+                onProgress={setProgress}
               />
             </Canvas>
           </Suspense>
