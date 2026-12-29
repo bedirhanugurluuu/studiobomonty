@@ -18,7 +18,7 @@ interface SEOProps {
 export default function SEO({
   title = "StudioBomonty - Creative Portfolio & Design Studio",
   description = "StudioBomonty is a creative design studio specializing in brand strategy, visual design, and digital experiences. We create compelling stories that leave lasting impressions.",
-  image = "https://studiobomonty.vercel.app/images/og-image.jpg",
+  image = "https://studiobomontyy.vercel.app/images/og-image.jpg",
   type = "website",
   publishedTime,
   modifiedTime,
@@ -29,26 +29,20 @@ export default function SEO({
   canonical
 }: SEOProps) {
   const router = useRouter();
-  const url = canonical || `https://studiobomonty.vercel.app${router.asPath}`;
+  const url = canonical || `https://studiobomontyy.vercel.app${router.asPath}`;
 
   // Default schema for organization
   const defaultSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "StudioBomonty",
-    "url": "https://studiobomonty.vercel.app",
-    "logo": "https://studiobomonty.vercel.app/images/logo.png",
+    "url": "https://studiobomontyy.vercel.app",
+    "logo": "https://studiobomontyy.vercel.app/images/logo.png",
     "description": "Creative design studio specializing in brand strategy and visual design",
     "sameAs": [
       "https://instagram.com/studiobomonty",
       "https://linkedin.com/company/studiobomonty"
-    ],
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "telephone": "+45-123-456-789",
-      "contactType": "customer service",
-      "email": "hello@studiobomonty.com"
-    }
+    ]
   };
 
   return (

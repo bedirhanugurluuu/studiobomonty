@@ -63,13 +63,13 @@ export default function BlogPage({ news, initialBanner = null }: Props) {
     "@type": "Blog",
     "name": "Journal - StudioBomonty",
     "description": "Insights, thoughts, and stories from our creative journey. Explore our latest articles on design, branding, and digital experiences.",
-    "url": "https://studiobomonty.vercel.app/blog",
+    "url": "https://studiobomontyy.vercel.app/blog",
     "publisher": {
       "@type": "Organization",
       "name": "StudioBomonty",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://studiobomonty.vercel.app/images/logo.png"
+        "url": "https://studiobomontyy.vercel.app/images/logo.png"
       }
     },
     "blogPost": news.map(article => ({
@@ -82,7 +82,7 @@ export default function BlogPage({ news, initialBanner = null }: Props) {
       },
       "datePublished": article.published_at,
       "dateModified": article.updated_at,
-      "url": `https://studiobomonty.vercel.app/blog/${article.slug}`,
+      "url": `https://studiobomontyy.vercel.app/blog/${article.slug}`,
       "image": article.image_path ? normalizeImageUrl(article.image_path) : null,
       "articleSection": article.category_text
     }))
@@ -93,7 +93,7 @@ export default function BlogPage({ news, initialBanner = null }: Props) {
       <SEO 
         title="Journal - StudioBomonty"
         description="Insights, thoughts, and stories from our creative journey. Explore our latest articles on design, branding, and digital experiences."
-        image="https://studiobomonty.vercel.app/images/blog-og.jpg"
+        image="https://studiobomontyy.vercel.app/images/blog-og.jpg"
         schema={schema}
       />
       {/* Banner Section */}

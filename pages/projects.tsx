@@ -58,7 +58,7 @@ export default function ProjectsPage({ projects: initialProjects, tabs: initialT
     "@type": "CollectionPage",
     "name": "Projects - StudioBomonty",
     "description": "Explore our creative projects and design work. From brand strategy to visual design, discover how we create compelling stories.",
-    "url": "https://studiobomonty.vercel.app/projects",
+    "url": "https://studiobomontyy.vercel.app/projects",
     "mainEntity": {
       "@type": "ItemList",
       "numberOfItems": initialProjects.length,
@@ -69,7 +69,7 @@ export default function ProjectsPage({ projects: initialProjects, tabs: initialT
           "@type": "CreativeWork",
           "name": project.title,
           "description": project.subtitle,
-          "url": `https://studiobomonty.vercel.app/projects/${project.slug}`,
+          "url": `https://studiobomontyy.vercel.app/projects/${project.slug}`,
           "creator": {
             "@type": "Organization",
             "name": "StudioBomonty"
@@ -86,7 +86,7 @@ export default function ProjectsPage({ projects: initialProjects, tabs: initialT
       <SEO
         title="Projects - StudioBomonty"
         description="Explore our creative projects and design work. From brand strategy to visual design, discover how we create compelling stories that leave lasting impressions."
-        image="https://studiobomonty.vercel.app/images/projects-og.jpg"
+        image="https://studiobomontyy.vercel.app/images/projects-og.jpg"
         schema={schema}
       />
       <div className="min-h-screen px-4 pt-50 pb-10">
