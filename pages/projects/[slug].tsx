@@ -140,7 +140,7 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
   }, [galleryItems]);
 
   const galleryBlocks = useMemo(() => {
-    const blocks: Array<{ node: React.ReactNode; maxOrder: number; solo?: string }> = [];
+    const blocks: Array<{ node: React.ReactNode; maxOrder: number }> = [];
 
     if (hasTaggedLayout) {
       taggedLayoutBlocks.forEach((block) => {
@@ -174,7 +174,6 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
 
         blocks.push({
           maxOrder: block.rightOrder,
-          solo: block.leftImage && block.rightImage ? undefined : block.leftImage || block.rightImage,
           node: <div key={`tagged-vertical-${block.leftOrder}-${block.rightOrder}`} className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className={block.leftImage ? "relative aspect-[3/4] rounded-[10px] bg-white/5" : "relative aspect-[3/4] hidden md:block"}>
               {block.leftImage ? (
@@ -257,7 +256,6 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
     if (verticalLeftImage || verticalRightImage) {
       blocks.push({
         maxOrder: 3,
-        solo: verticalLeftImage && verticalRightImage ? undefined : verticalLeftImage || verticalRightImage,
         node: <div key="legacy-vertical-2-3" className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className={verticalLeftImage ? "relative aspect-[3/4] rounded-[10px] bg-white/5" : "relative aspect-[3/4] hidden md:block"}>
             {verticalLeftImage ? (
@@ -312,7 +310,6 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
     additionalVerticalRows.forEach((row) => {
       blocks.push({
         maxOrder: row.rightOrder,
-        solo: row.leftImage && row.rightImage ? undefined : row.leftImage || row.rightImage,
         node: <div key={`vertical-row-${row.leftOrder}`} className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className={row.leftImage ? "relative aspect-[3/4] rounded-[10px] bg-white/5" : "relative aspect-[3/4] hidden md:block"}>
             {row.leftImage ? (
@@ -378,21 +375,6 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
     return 1;
   }, [galleryBlocks]);
 
-  const description = project.description
-    ? project.description.split(/\n{3,}/).map((paragraph, idx) => (
-        <p key={idx}>
-          {paragraph.split("\n").map((line, i) => (
-            <React.Fragment key={i}>
-              {line}
-              <br />
-            </React.Fragment>
-          ))}
-        </p>
-      ))
-    : null;
-  const opening = galleryBlocks[0]?.solo;
-  const soloOpening = description && opening && !/\.(mp4|webm)$/i.test(opening) ? opening : null;
-
   // Trigger animations on mount
   useEffect(() => {
     setAnimateContent(false);
@@ -454,7 +436,7 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
           {/* Gradient Overlay */}
           <div
             style={{
-              background: "linear-gradient(rgba(0, 0, 0, 0) 25%, rgba(0, 0, 0, 0.06) 42%, rgba(0, 0, 0, 0.2) 58%, rgba(0, 0, 0, 0.42) 76%, rgba(0, 0, 0, 0.65) 100%)",
+              background: "linear-gradient(rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.4) 100%)",
               transform: "none",
               transformOrigin: "50% 50% 0px",
               flex: "none",
@@ -544,7 +526,7 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
                   <div className="font-semibold flex-1">
                     {project.client_name && (
                       <span>
-                        <span className="pr-1 opacity-70">Client: </span> {project.client_name}
+                        <span className="pr-1 opacity-25">Client: </span> {project.client_name}
                       </span>
                     )}
                   </div>
@@ -593,32 +575,28 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
       {/* Gallery and Description Section */}
       <section className="px-4 py-4 lg:py-0">
         <div className="flex flex-col gap-4">
-          {soloOpening ? (
-            // Açılışta tek dikey kare varsa metin boş kalan yarıya yerleşir
-            <div className="grid gap-4 lg:grid-cols-2">
-              <div className="relative aspect-[3/4] rounded-[10px] bg-white/5">
-                <Photo
-                  src={normalizeImageUrl(soloOpening)}
-                  alt={`${project.title}, project image`}
-                  className="rounded-[10px]"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                />
-              </div>
-              <div className="flex flex-col justify-between gap-3 px-[calc(var(--g)-16px)] pt-6 pb-11 lg:py-3">
-                <h2 className="page-label">About the project</h2>
-                <div className="max-w-[860px] text-xl font-medium lg:text-[clamp(16px,1.6vw,28px)]" style={{ lineHeight: "1.2" }}>{description}</div>
+          {galleryBlocks.slice(0, descriptionInsertIndex).map((block) => block.node)}
+
+          {/* Description: sağ yarıda */}
+          {project.description && (
+            <div className="flex gap-10 pb-15 pt-4">
+              <div className="hidden md:block flex-1"></div>
+              <div className="flex-1">
+                <h2 className="opacity-40 text-sm mb-2 uppercase font-medium">About the project</h2>
+                <div className="text-xl lg:text-3xl font-medium" style={{ lineHeight: "1.2" }}>
+                  {project.description.split(/\n{3,}/).map((paragraph, idx) => (
+                    <p key={idx}>
+                      {paragraph.split("\n").map((line, i) => (
+                        <React.Fragment key={i}>
+                          {line}
+                          <br />
+                        </React.Fragment>
+                      ))}
+                    </p>
+                  ))}
+                </div>
               </div>
             </div>
-          ) : (
-            <>
-              {galleryBlocks.slice(0, descriptionInsertIndex).map((block) => block.node)}
-              {description && (
-                <div className="page-row -mx-4 pt-10 pb-15 md:py-20">
-                  <h2 className="page-label mb-3 pr-4 md:mb-0">About the project</h2>
-                  <div className="max-w-[860px] text-xl lg:text-3xl font-medium" style={{ lineHeight: "1.2" }}>{description}</div>
-                </div>
-              )}
-            </>
           )}
 
           {galleryBlocks.slice(descriptionInsertIndex).map((block) => block.node)}
@@ -627,8 +605,9 @@ export default function ProjectDetail({ project, moreProjects, galleryItems, tea
 
       {/* Team Members Section */}
       {teamMembers && teamMembers.length > 0 && (
-        <section className="page-row py-10 md:py-16">
-          <div className="md:col-start-2">
+        <section className="px-5 py-8 flex">
+          <div className="hidden md:block flex-1"></div>
+          <div className="flex-1">
             <div className="flex flex-col gap-1">
               {teamMembers.map((member) => (
                 <div key={member.id} className="text-sm">
